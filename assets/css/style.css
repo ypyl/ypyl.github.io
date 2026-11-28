@@ -63,6 +63,10 @@
   --space-xl:    32px;
   --space-2xl:   48px;
 
+  /* Layout + affix */
+  --content-max: 900px;   /* text column width, shared by .wrapper and .affix-wrapper */
+  --affix-size:  48px;    /* scroll-to-top button footprint */
+
   /* Applied tokens (light mode defaults) */
   --bg:          var(--parchment);
   --surface:     var(--ivory);
@@ -172,7 +176,7 @@ strong, b {
    -------------------------------------------------------------------------- */
 
 .wrapper {
-  max-width: 900px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 var(--space-lg);
 }
@@ -1148,10 +1152,16 @@ ul li::marker {
    17. Affix — Scroll to top button
    -------------------------------------------------------------------------- */
 
+/* Anchored beside the text column, not to the screen edge: the gap to the text
+   stays constant however wide the window is. On a viewport too narrow to hold
+   both, the max() falls back to the plain corner gap. */
 .affix-wrapper {
   position: fixed;
   bottom: calc(var(--ticker-height, 0px) + var(--space-lg));
-  right: var(--space-lg);
+  right: max(
+    var(--space-lg),
+    calc(50% - (var(--content-max) + 2 * var(--space-lg)) / 2 - var(--affix-size) - var(--space-md))
+  );
   z-index: 100;
   transform-origin: bottom right;
 }
@@ -1160,8 +1170,8 @@ ul li::marker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: var(--affix-size);
+  height: var(--affix-size);
   padding: 0;
 
   background-color: var(--brand);
@@ -1190,13 +1200,9 @@ ul li::marker {
 
 @media screen and (max-width: 600px) {
   .affix-wrapper {
+    --affix-size: 44px;
     bottom: calc(var(--ticker-height, 0px) + var(--space-md));
     right: var(--space-md);
-  }
-
-  .affix-button {
-    width: 44px;
-    height: 44px;
   }
 
   .affix-button svg {
