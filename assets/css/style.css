@@ -1210,3 +1210,43 @@ ul li::marker {
     height: 18px;
   }
 }
+
+/* ------------------------------------------------------------------
+   18. Jargon tooltips. A dotted term explains itself on hover: the
+   mechanism used by the release-flow graph. The definition rides on
+   the span as data-def, so a page stays short and the expansion is
+   opt-in. Pure CSS: no script, works on focus for touch/keyboard.
+   ------------------------------------------------------------------ */
+.term {
+  border-bottom: 1px dashed var(--brand);
+  cursor: help;
+  position: relative;
+}
+.term:hover,
+.term:focus {
+  background: var(--tag-bg-light);
+  outline: none;
+}
+.term:hover::after,
+.term:focus::after {
+  content: attr(data-def);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(300px, calc(100vw - 40px));
+  background: var(--near-black);
+  color: var(--parchment);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  white-space: normal;
+  text-align: left;
+  z-index: 60;
+  pointer-events: none;
+}
