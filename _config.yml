@@ -55,6 +55,15 @@ exclude:
   - openspec/
   - AGENTS.md
   - README.md
+  - _site/
+  - .jekyll-cache/
+  - .git/
+  - node_modules/
+  - vendor/
+  - .tmp/
+  - .jekyll-metadata
+  - nul
+  - repomix-output.xml
 
 collections:
   apps:

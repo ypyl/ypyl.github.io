@@ -17,3 +17,4 @@ _site/
 .dev.vars.*
 # …except the empty template, which is meant to be committed
 !_workers/.dev.vars.example
+.jekyll-metadata

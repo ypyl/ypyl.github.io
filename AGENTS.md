@@ -259,7 +259,7 @@ wslc run --rm \
   jekyll/jekyll:4 jekyll build --trace
 ```
 
-**Preview server** at http://localhost:4000:
+**Preview server** at http://localhost:4000. Start it only when a page actually needs looking at.
 
 ```bash
 export MSYS_NO_PATHCONV=1
@@ -268,19 +268,28 @@ wslc run -d --name jekyll-preview \
   -v "$(pwd -W):/srv/jekyll" \
   -w /srv/jekyll \
   jekyll/jekyll:4 jekyll serve \
-  --host 0.0.0.0 --port 4000 --force_polling --disable-disk-cache
+  --host 0.0.0.0 --port 4000 --incremental --force_polling
 ```
 
 ```bash
 wslc logs jekyll-preview      # build output
-wslc rm -f jekyll-preview     # stop and remove
-rm -rf _site .jekyll-cache    # remove build artifacts
+wslc stop jekyll-preview      # stop it the moment the page has been checked
+wslc rm -f jekyll-preview     # remove the container, a stopped name blocks the next run
+rm -rf _site .jekyll-cache .jekyll-metadata   # remove build artifacts
+wslc ps -a                    # confirm nothing preview-related is still up
 ```
 
-- `--force_polling` is required. The bind mount does not deliver inotify events, so without it the server misses your edits.
+**The preview is a short-lived tool.** Start it, look at the page, stop it in the same turn. One `jekyll serve` left running for three days held 4.7 GB of the container VM's memory and sat at 25% of a core on an idle tree. Do not leave it up between turns, overnight, or in the background after a push.
+
+- **The process that ran away was not the build, it was the rebuild loop.** `_site/` lives inside the bind mount, so every write to the output retriggered the watcher: one container logged **131** full rebuilds, each growing the Ruby heap, which reached 4.9 GB RSS. `exclude:` in `_config.yml` now lists `_site/`, `.jekyll-cache/`, `.jekyll-metadata`, `.git/`, `node_modules/`, `vendor/`, `.tmp/`, `nul` and `repomix-output.xml`. Do not remove those entries. With them, a fresh server does one build and then idles.
+- **Do not pass `--disable-disk-cache`.** It is what made each of those rebuilds re-parse every post, page, collection and Sass file instead of the changed ones.
+- **Keep `--force_polling`.** The bind mount delivers no inotify events: a server started without it served correctly but never noticed an edit (verified: touch a file, zero rebuilds). Polling is also the idle cost, about **25% of one core** measured over 45 s of an untouched tree, and it scales with the source tree.
+- **Both flags together, then stop it.** `--incremental --force_polling` gave one initial build, one rebuild per edit, and 115 to 133 MB RSS. For a long browse session where edits are rare, start without `--force_polling` and restart the container after each edit; that trades a 45 s full build for zero idle CPU.
+- **A stopped container keeps its name.** `wslc run --name jekyll-preview` fails with exit 1 until `wslc rm -f jekyll-preview` runs, and `wslc logs` then prints the previous container's log, which reads like a fresh failure. Check `wslc ps -a` for an `Exited` row before reading a stack trace.
+- **The VM is not the distro.** `vmmemwslc-cli-ypyl` in Task Manager is the container VM that `wslc` runs containers in, not the Ubuntu distro, and its committed memory stays high while any container is up. `wslc list` shows what is actually running; stopping a container hands the memory back.
 - The first run pulls the `jekyll/jekyll:4` image.
 - The build prints Sass `lighten()` deprecation warnings from the `minima` theme. They are not errors. Treat the build as failed only on a real error or a non-zero exit.
-- `_site/` and `.jekyll-cache/` are gitignored.
+- `_site/`, `.jekyll-cache/` and `.jekyll-metadata` are gitignored.
 
 ## Publishing
 
