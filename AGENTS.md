@@ -29,11 +29,11 @@ Diagrams follow the **[Kami diagrams reference](https://github.com/tw93/Kami/blo
 
 - **Draw only when needed**: "Would a well-written paragraph teach the reader less than this diagram?" If no, don't draw.
 - **Embedding**: inline the `<svg>` directly in a post inside a `<figure>`, wrapped in `{::nomarkdown}...{:/nomarkdown}` so Kramdown passes it through untouched. Include `role="img"`, `<title>`, and `<desc>`. Use an in-SVG "FIGURE N · TITLE" header instead of a `<figcaption>`. Set `style="width:100%;height:auto"` on the root.
-- **Palette**: use the Kami diagram token map only — canvas `#f5f4ed` (with optional dotted-noise overlay), standard node fill `#faf9f5` + stroke `#141413`, focal fill `#EEF2F7` + stroke `#1B365D`, standard arrow `#504e49`, discarded/muted `#6b6a64` dashed. Solid hex only, never `rgba()`.
+- **Palette**: never hardcode hex in a diagram. Use the `--fig-*` tokens from `assets/css/style.css`, which hold the Kami palette in light mode and dark equivalents under `[data-theme="dark"]`: `--fig-canvas` (canvas behind the dotted overlay), `--fig-node` (node fill), `--fig-stroke` (node stroke), `--fig-focal-fill` and `--fig-focal-stroke` (the 1-2 focal nodes), `--fig-arrow`, `--fig-muted` (secondary text, retired/dashed nodes), `--fig-text`, `--fig-dot` (noise overlay). Inline SVG inherits the page variables, so a figure follows the theme; a raw hex stays light on a dark page. Solid colors only, never `rgba()`.
 - **Complexity budget**: max 9 nodes per figure; 1–2 focal elements max (ink-blue); node widths 128/144/160, heights 32/64; names in sans, mono only for small tags/labels.
 - **Line discipline**: orthogonal lines only (no curves, no diagonals); main path in brand, auxiliary lines in olive; open chevron arrowheads (two-stroke path, never `<marker>` or filled triangles); arrow endpoints land exactly on node edges.
 - **Maturity encoding**: dashed `--stone` stroke + reduced opacity (≈0.55–0.65) for nodes that don't persist (future/concept-only), never focal color.
-- **Anti-patterns to check before shipping**: no gradients, shadows, pure `#fff`, scripts, external images, em dashes, `rgba()`, text on top of lines without a masking rect, or text clipped at the viewBox top (`text` `y` is the baseline — pad the top by font-size × 1.2).
+- **Anti-patterns to check before shipping**: no gradients, shadows, pure `#fff`, scripts, external images, em dashes, `rgba()`, raw palette hex instead of `--fig-*` tokens, text on top of lines without a masking rect, or text clipped at the viewBox top (`text` `y` is the baseline — pad the top by font-size × 1.2).
 
 Reference example in this repo: the SKILL.state execution cycle figure in `_posts/2026-08-28-skills-need-state-not-history.md`.
 

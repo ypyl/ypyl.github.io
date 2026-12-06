@@ -79,6 +79,18 @@
   --border-color:   var(--border);
   --rule-color:     var(--rule);
   --code-bg:        var(--ivory);
+
+  /* Inline SVG diagrams read these, so a figure follows the page theme.
+     Light values are the Kami diagram palette; dark values are set below. */
+  --fig-canvas:       var(--parchment);
+  --fig-node:         var(--ivory);
+  --fig-focal-fill:   var(--tag-bg-light);
+  --fig-focal-stroke: var(--brand);
+  --fig-stroke:       var(--near-black);
+  --fig-text:         var(--near-black);
+  --fig-muted:        var(--stone);
+  --fig-arrow:        var(--olive);
+  --fig-dot:          #E3E2DC;
 }
 
 /* Dark mode */
@@ -100,6 +112,16 @@
   --tag-bg:         #1f3350;
   --tag-bg-light:   #1a2d47;
   --whisper:        0 4px 24px rgba(0, 0, 0, 0.25);
+
+  --fig-canvas:       #141413;
+  --fig-node:         #30302e;
+  --fig-focal-fill:   #1a2d47;
+  --fig-focal-stroke: #6b9ecf;
+  --fig-stroke:       #b0aea4;
+  --fig-text:         #e8e6dc;
+  --fig-muted:        #a8a69c;
+  --fig-arrow:        #b0aea4;
+  --fig-dot:          #3a3a36;
 }
 
 /* --------------------------------------------------------------------------

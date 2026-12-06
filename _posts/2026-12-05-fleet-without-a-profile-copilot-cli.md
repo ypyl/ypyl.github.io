@@ -33,64 +33,64 @@ The table is the summary. Each row answers three questions: what the agent is fo
   <desc>The main agent delegates to one of seven built-in agents. Four of them return an answer, a verdict, a command result, or an edit: explore and research answer, code-review, security-review and rubber-duck give a verdict, task runs a command, and general-purpose does the work.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/>
+      <circle cx="1" cy="1" r="0.9" fill="var(--fig-dot)"/>
     </pattern>
   </defs>
-  <rect width="964" height="540" fill="#f5f4ed"/>
+  <rect width="964" height="540" fill="var(--fig-canvas)"/>
   <rect width="964" height="540" fill="url(#dots)" opacity="0.55"/>
 
-  <text x="80" y="40" fill="#1B365D" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
-  <text x="196" y="40" fill="#504e49" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">SEVEN AGENTS, FOUR KINDS OF RESULT</text>
-  <line x1="80" y1="52" x2="884" y2="52" stroke="#1B365D" stroke-width="0.8"/>
+  <text x="80" y="40" fill="var(--fig-focal-stroke)" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
+  <text x="196" y="40" fill="var(--fig-muted)" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">SEVEN AGENTS, FOUR KINDS OF RESULT</text>
+  <line x1="80" y1="52" x2="884" y2="52" stroke="var(--fig-focal-stroke)" stroke-width="0.8"/>
 
-  <rect x="400" y="88" width="160" height="64" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.5"/>
-  <text x="480" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Main agent</text>
-  <text x="480" y="138" text-anchor="middle" font-size="14" fill="#6b6a64">picks one</text>
+  <rect x="400" y="88" width="160" height="64" rx="6" fill="var(--fig-focal-fill)" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <text x="480" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Main agent</text>
+  <text x="480" y="138" text-anchor="middle" font-size="14" fill="var(--fig-muted)">picks one</text>
 
-  <text x="160" y="184" text-anchor="middle" font-size="12" fill="#6b6a64" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">ANSWERS</text>
-  <text x="380" y="184" text-anchor="middle" font-size="12" fill="#6b6a64" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">VERDICTS</text>
-  <text x="600" y="184" text-anchor="middle" font-size="12" fill="#6b6a64" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">RUNS</text>
-  <text x="820" y="184" text-anchor="middle" font-size="12" fill="#6b6a64" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">EDITS</text>
+  <text x="160" y="184" text-anchor="middle" font-size="12" fill="var(--fig-muted)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">ANSWERS</text>
+  <text x="380" y="184" text-anchor="middle" font-size="12" fill="var(--fig-muted)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">VERDICTS</text>
+  <text x="600" y="184" text-anchor="middle" font-size="12" fill="var(--fig-muted)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">RUNS</text>
+  <text x="820" y="184" text-anchor="middle" font-size="12" fill="var(--fig-muted)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">EDITS</text>
 
-  <rect x="80" y="240" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="160" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">explore</text>
-  <text x="160" y="290" text-anchor="middle" font-size="14" fill="#6b6a64">short answer</text>
+  <rect x="80" y="240" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="160" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">explore</text>
+  <text x="160" y="290" text-anchor="middle" font-size="14" fill="var(--fig-muted)">short answer</text>
 
-  <rect x="80" y="320" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="160" y="348" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">research</text>
-  <text x="160" y="370" text-anchor="middle" font-size="14" fill="#6b6a64">cited report</text>
+  <rect x="80" y="320" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="160" y="348" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">research</text>
+  <text x="160" y="370" text-anchor="middle" font-size="14" fill="var(--fig-muted)">cited report</text>
 
-  <rect x="300" y="240" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="380" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">code-review</text>
-  <text x="380" y="290" text-anchor="middle" font-size="14" fill="#6b6a64">findings</text>
+  <rect x="300" y="240" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="380" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">code-review</text>
+  <text x="380" y="290" text-anchor="middle" font-size="14" fill="var(--fig-muted)">findings</text>
 
-  <rect x="300" y="320" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="380" y="348" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">security-review</text>
-  <text x="380" y="370" text-anchor="middle" font-size="14" fill="#6b6a64">80%+ confidence</text>
+  <rect x="300" y="320" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="380" y="348" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">security-review</text>
+  <text x="380" y="370" text-anchor="middle" font-size="14" fill="var(--fig-muted)">80%+ confidence</text>
 
-  <rect x="300" y="400" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="380" y="428" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">rubber-duck</text>
-  <text x="380" y="450" text-anchor="middle" font-size="14" fill="#6b6a64">other model family</text>
+  <rect x="300" y="400" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="380" y="428" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">rubber-duck</text>
+  <text x="380" y="450" text-anchor="middle" font-size="14" fill="var(--fig-muted)">other model family</text>
 
-  <rect x="520" y="240" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="600" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">task</text>
-  <text x="600" y="290" text-anchor="middle" font-size="14" fill="#6b6a64">one line, or the log</text>
+  <rect x="520" y="240" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="600" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">task</text>
+  <text x="600" y="290" text-anchor="middle" font-size="14" fill="var(--fig-muted)">one line, or the log</text>
 
-  <rect x="740" y="240" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="820" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#141413" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">general-purpose</text>
-  <text x="820" y="290" text-anchor="middle" font-size="14" fill="#6b6a64">the change itself</text>
+  <rect x="740" y="240" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="820" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="var(--fig-text)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">general-purpose</text>
+  <text x="820" y="290" text-anchor="middle" font-size="14" fill="var(--fig-muted)">the change itself</text>
 
-  <path d="M 480 152 V 196" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 160 196 H 820" fill="none" stroke="#1B365D" stroke-width="1.5"/>
+  <path d="M 480 152 V 196" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 160 196 H 820" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
 
-  <path d="M 160 196 V 234" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 156 234 L 160 240 L 164 234" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 380 196 V 234" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 376 234 L 380 240 L 384 234" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 600 196 V 234" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 596 234 L 600 240 L 604 234" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 820 196 V 234" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 816 234 L 820 240 L 824 234" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 160 196 V 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 156 234 L 160 240 L 164 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 380 196 V 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 376 234 L 380 240 L 384 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 600 196 V 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 596 234 L 600 240 L 604 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 820 196 V 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 816 234 L 820 240 L 824 234" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </figure>
 {:/nomarkdown}

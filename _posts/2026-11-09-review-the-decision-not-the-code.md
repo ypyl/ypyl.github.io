@@ -49,48 +49,48 @@ The output of the test is not "review" or "do not review". It is which artifact 
   <desc>Four levels of gate. At L0 nobody reads anything and CI proves the change correct. At L1 the human reads the scenarios and the tests prove each one exists. At L2 the human reads the ADR and the machine proves compatibility, not whether breaking it is acceptable. At L3 the human reads the evidence and the machine proves the rehearsal, the rollback and the reconciliation. No machine proves the judgment, so human attention rises as the claim narrows.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/>
+      <circle cx="1" cy="1" r="0.9" fill="var(--fig-dot)"/>
     </pattern>
   </defs>
-  <rect width="940" height="480" fill="#f5f4ed"/>
+  <rect width="940" height="480" fill="var(--fig-canvas)"/>
   <rect width="940" height="480" fill="url(#dots)" opacity="0.55"/>
 
-  <text x="160" y="42" fill="#1B365D" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
-  <text x="288" y="42" fill="#504e49" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">WHAT YOU READ, WHAT IS PROVEN</text>
-  <line x1="160" y1="54" x2="760" y2="54" stroke="#1B365D" stroke-width="0.8"/>
+  <text x="160" y="42" fill="var(--fig-focal-stroke)" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
+  <text x="288" y="42" fill="var(--fig-muted)" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">WHAT YOU READ, WHAT IS PROVEN</text>
+  <line x1="160" y1="54" x2="760" y2="54" stroke="var(--fig-focal-stroke)" stroke-width="0.8"/>
 
-  <path d="M 112 430 V 112" fill="none" stroke="#504e49" stroke-width="1.5"/>
-  <path d="M 106 118 L 112 110 L 118 118" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="112" y="96" text-anchor="middle" fill="#6b6a64" font-size="11" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">ESCALATE</text>
-  <text x="112" y="452" text-anchor="middle" fill="#6b6a64" font-size="11" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">START</text>
+  <path d="M 112 430 V 112" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5"/>
+  <path d="M 106 118 L 112 110 L 118 118" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="96" text-anchor="middle" fill="var(--fig-muted)" font-size="11" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">ESCALATE</text>
+  <text x="112" y="452" text-anchor="middle" fill="var(--fig-muted)" font-size="11" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">START</text>
 
-  <rect x="160" y="90" width="600" height="78" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="182" y="124" fill="#6b6a64" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L3</text>
-  <text x="228" y="124" font-size="18" font-weight="600" fill="#141413">Costly to undo, or someone else's data</text>
-  <text x="228" y="148" font-size="14" fill="#504e49">rehearsal, rollback, reconciliation</text>
-  <text x="744" y="124" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: the evidence</text>
-  <text x="744" y="148" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: rehearsal</text>
+  <rect x="160" y="90" width="600" height="78" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="182" y="124" fill="var(--fig-muted)" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L3</text>
+  <text x="228" y="124" font-size="18" font-weight="600" fill="var(--fig-text)">Costly to undo, or someone else's data</text>
+  <text x="228" y="148" font-size="14" fill="var(--fig-muted)">rehearsal, rollback, reconciliation</text>
+  <text x="744" y="124" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: the evidence</text>
+  <text x="744" y="148" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: rehearsal</text>
 
-  <rect x="160" y="182" width="600" height="78" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="182" y="216" fill="#6b6a64" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L2</text>
-  <text x="228" y="216" font-size="18" font-weight="600" fill="#141413">Contract, stack or capability change</text>
-  <text x="228" y="240" font-size="14" fill="#504e49">an ADR: context, decision, consequences</text>
-  <text x="744" y="216" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: the ADR</text>
-  <text x="744" y="240" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: compatibility</text>
+  <rect x="160" y="182" width="600" height="78" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="182" y="216" fill="var(--fig-muted)" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L2</text>
+  <text x="228" y="216" font-size="18" font-weight="600" fill="var(--fig-text)">Contract, stack or capability change</text>
+  <text x="228" y="240" font-size="14" fill="var(--fig-muted)">an ADR: context, decision, consequences</text>
+  <text x="744" y="216" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: the ADR</text>
+  <text x="744" y="240" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: compatibility</text>
 
-  <rect x="160" y="274" width="600" height="78" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="182" y="308" fill="#6b6a64" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L1</text>
-  <text x="228" y="308" font-size="18" font-weight="600" fill="#141413">Behavior inside a capability</text>
-  <text x="228" y="332" font-size="14" fill="#504e49">a delta spec, one WHEN/THEN scenario per behavior</text>
-  <text x="744" y="308" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: scenarios</text>
-  <text x="744" y="332" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: tests</text>
+  <rect x="160" y="274" width="600" height="78" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="182" y="308" fill="var(--fig-muted)" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L1</text>
+  <text x="228" y="308" font-size="18" font-weight="600" fill="var(--fig-text)">Behavior inside a capability</text>
+  <text x="228" y="332" font-size="14" fill="var(--fig-muted)">a delta spec, one WHEN/THEN scenario per behavior</text>
+  <text x="744" y="308" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: scenarios</text>
+  <text x="744" y="332" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: tests</text>
 
-  <rect x="160" y="366" width="600" height="78" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="182" y="400" fill="#6b6a64" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L0</text>
-  <text x="228" y="400" font-size="18" font-weight="600" fill="#141413">Revertible, provable, unshared</text>
-  <text x="228" y="424" font-size="14" fill="#504e49">CSS, config wiring, tests, dependency bumps</text>
-  <text x="744" y="400" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: nothing</text>
-  <text x="744" y="424" text-anchor="end" fill="#6b6a64" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: CI</text>
+  <rect x="160" y="366" width="600" height="78" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="182" y="400" fill="var(--fig-muted)" font-size="13" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">L0</text>
+  <text x="228" y="400" font-size="18" font-weight="600" fill="var(--fig-text)">Revertible, provable, unshared</text>
+  <text x="228" y="424" font-size="14" fill="var(--fig-muted)">CSS, config wiring, tests, dependency bumps</text>
+  <text x="744" y="400" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">reads: nothing</text>
+  <text x="744" y="424" text-anchor="end" fill="var(--fig-muted)" font-size="13" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace">proves: CI</text>
 </svg>
 </figure>
 {:/nomarkdown}

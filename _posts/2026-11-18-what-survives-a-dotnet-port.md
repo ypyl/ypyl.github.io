@@ -95,54 +95,54 @@ I would take this piece into a codebase that has none of the rest. It is a handf
   <desc>Inside one process, every recorded change carries an inverse and the accumulator runs them in reverse order: a cache instance, a child component, a provided binding. Three things cross a boundary the runtime cannot reverse: an HTTP request already sent, a callback registered on a long-lived static, a type loaded in an assembly load context. Reactivation of dependents keys on provider identity, so a swapped provider with an equal value still re-registers everyone.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/>
+      <circle cx="1" cy="1" r="0.9" fill="var(--fig-dot)"/>
     </pattern>
   </defs>
-  <rect width="940" height="420" fill="#f5f4ed"/>
+  <rect width="940" height="420" fill="var(--fig-canvas)"/>
   <rect width="940" height="420" fill="url(#dots)" opacity="0.55"/>
 
-  <text x="80" y="42" fill="#1B365D" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
-  <text x="208" y="42" fill="#504e49" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">WHAT THE ACCUMULATOR CAN UNDO</text>
-  <line x1="80" y1="54" x2="760" y2="54" stroke="#1B365D" stroke-width="0.8"/>
+  <text x="80" y="42" fill="var(--fig-focal-stroke)" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
+  <text x="208" y="42" fill="var(--fig-muted)" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">WHAT THE ACCUMULATOR CAN UNDO</text>
+  <line x1="80" y1="54" x2="760" y2="54" stroke="var(--fig-focal-stroke)" stroke-width="0.8"/>
 
-  <rect x="80" y="88" width="480" height="270" fill="#faf9f5" stroke="#1B365D" stroke-width="1"/>
-  <text x="100" y="114" fill="#1B365D" font-size="11" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">ONE PROCESS, ONE ACCUMULATOR</text>
+  <rect x="80" y="88" width="480" height="270" fill="var(--fig-node)" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+  <text x="100" y="114" fill="var(--fig-focal-stroke)" font-size="11" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">ONE PROCESS, ONE ACCUMULATOR</text>
 
-  <rect x="210" y="140" width="260" height="34" fill="#f5f4ed" stroke="#141413" stroke-width="1" rx="2"/>
-  <text x="224" y="161" fill="#141413" font-size="13">cache instance created</text>
+  <rect x="210" y="140" width="260" height="34" fill="var(--fig-canvas)" stroke="var(--fig-stroke)" stroke-width="1" rx="2"/>
+  <text x="224" y="161" fill="var(--fig-text)" font-size="13">cache instance created</text>
 
-  <rect x="210" y="200" width="260" height="34" fill="#f5f4ed" stroke="#141413" stroke-width="1" rx="2"/>
-  <text x="224" y="221" fill="#141413" font-size="13">child component added</text>
+  <rect x="210" y="200" width="260" height="34" fill="var(--fig-canvas)" stroke="var(--fig-stroke)" stroke-width="1" rx="2"/>
+  <text x="224" y="221" fill="var(--fig-text)" font-size="13">child component added</text>
 
-  <rect x="210" y="260" width="260" height="34" fill="#f5f4ed" stroke="#141413" stroke-width="1" rx="2"/>
-  <text x="224" y="281" fill="#141413" font-size="13">binding provided</text>
+  <rect x="210" y="260" width="260" height="34" fill="var(--fig-canvas)" stroke="var(--fig-stroke)" stroke-width="1" rx="2"/>
+  <text x="224" y="281" fill="var(--fig-text)" font-size="13">binding provided</text>
 
-  <line x1="185" y1="277" x2="185" y2="157" stroke="#1B365D" stroke-width="1"/>
-  <line x1="185" y1="157" x2="210" y2="157" stroke="#1B365D" stroke-width="1"/>
-  <line x1="185" y1="217" x2="210" y2="217" stroke="#1B365D" stroke-width="1"/>
-  <line x1="185" y1="277" x2="210" y2="277" stroke="#1B365D" stroke-width="1"/>
-  <path d="M 197 150 L 210 157 L 197 164" fill="none" stroke="#1B365D" stroke-width="1"/>
+  <line x1="185" y1="277" x2="185" y2="157" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+  <line x1="185" y1="157" x2="210" y2="157" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+  <line x1="185" y1="217" x2="210" y2="217" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+  <line x1="185" y1="277" x2="210" y2="277" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+  <path d="M 197 150 L 210 157 L 197 164" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
 
-  <text x="100" y="330" fill="#504e49" font-size="10" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">INVERSES RUN IN REVERSE ORDER</text>
+  <text x="100" y="330" fill="var(--fig-muted)" font-size="10" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">INVERSES RUN IN REVERSE ORDER</text>
 
-  <line x1="600" y1="88" x2="600" y2="358" stroke="#6b6a64" stroke-width="1" stroke-dasharray="6 6"/>
-  <text x="600" y="384" fill="#6b6a64" font-size="10" text-anchor="middle" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">THE BOUNDARY, NO INVERSE</text>
+  <line x1="600" y1="88" x2="600" y2="358" stroke="var(--fig-muted)" stroke-width="1" stroke-dasharray="6 6"/>
+  <text x="600" y="384" fill="var(--fig-muted)" font-size="10" text-anchor="middle" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">THE BOUNDARY, NO INVERSE</text>
 
-  <line x1="470" y1="157" x2="650" y2="157" stroke="#504e49" stroke-width="1"/>
-  <path d="M 641 150 L 650 157 L 641 164" fill="none" stroke="#504e49" stroke-width="1"/>
-  <line x1="470" y1="217" x2="650" y2="217" stroke="#504e49" stroke-width="1"/>
-  <path d="M 641 210 L 650 217 L 641 224" fill="none" stroke="#504e49" stroke-width="1"/>
-  <line x1="470" y1="277" x2="650" y2="277" stroke="#504e49" stroke-width="1"/>
-  <path d="M 641 270 L 650 277 L 641 284" fill="none" stroke="#504e49" stroke-width="1"/>
+  <line x1="470" y1="157" x2="650" y2="157" stroke="var(--fig-arrow)" stroke-width="1"/>
+  <path d="M 641 150 L 650 157 L 641 164" fill="none" stroke="var(--fig-arrow)" stroke-width="1"/>
+  <line x1="470" y1="217" x2="650" y2="217" stroke="var(--fig-arrow)" stroke-width="1"/>
+  <path d="M 641 210 L 650 217 L 641 224" fill="none" stroke="var(--fig-arrow)" stroke-width="1"/>
+  <line x1="470" y1="277" x2="650" y2="277" stroke="var(--fig-arrow)" stroke-width="1"/>
+  <path d="M 641 270 L 650 277 L 641 284" fill="none" stroke="var(--fig-arrow)" stroke-width="1"/>
 
-  <rect x="650" y="140" width="230" height="34" fill="#f5f4ed" stroke="#6b6a64" stroke-width="1" stroke-dasharray="5 5" rx="2"/>
-  <text x="664" y="161" fill="#6b6a64" font-size="13">HTTP request sent</text>
+  <rect x="650" y="140" width="230" height="34" fill="var(--fig-canvas)" stroke="var(--fig-muted)" stroke-width="1" stroke-dasharray="5 5" rx="2"/>
+  <text x="664" y="161" fill="var(--fig-muted)" font-size="13">HTTP request sent</text>
 
-  <rect x="650" y="200" width="230" height="34" fill="#f5f4ed" stroke="#6b6a64" stroke-width="1" stroke-dasharray="5 5" rx="2"/>
-  <text x="664" y="221" fill="#6b6a64" font-size="13">timer on a static</text>
+  <rect x="650" y="200" width="230" height="34" fill="var(--fig-canvas)" stroke="var(--fig-muted)" stroke-width="1" stroke-dasharray="5 5" rx="2"/>
+  <text x="664" y="221" fill="var(--fig-muted)" font-size="13">timer on a static</text>
 
-  <rect x="650" y="260" width="230" height="34" fill="#f5f4ed" stroke="#6b6a64" stroke-width="1" stroke-dasharray="5 5" rx="2"/>
-  <text x="664" y="281" fill="#6b6a64" font-size="13">type in an ALC</text>
+  <rect x="650" y="260" width="230" height="34" fill="var(--fig-canvas)" stroke="var(--fig-muted)" stroke-width="1" stroke-dasharray="5 5" rx="2"/>
+  <text x="664" y="281" fill="var(--fig-muted)" font-size="13">type in an ALC</text>
 </svg>
 </figure>
 {:/nomarkdown}

@@ -99,50 +99,50 @@ Writing 'userdata'                    OKAY [183.375s]
   <desc>aboot loads lk2nd from the boot partition. lk2nd reads extlinux.conf and the kernel from inside the ext4 image that occupies the userdata partition, then boots the rootfs from the same filesystem.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/>
+      <circle cx="1" cy="1" r="0.9" fill="var(--fig-dot)"/>
     </pattern>
   </defs>
-  <rect width="960" height="320" fill="#f5f4ed"/>
+  <rect width="960" height="320" fill="var(--fig-canvas)"/>
   <rect width="960" height="320" fill="url(#dots)" opacity="0.55"/>
 
-  <text x="80" y="40" fill="#1B365D" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
-  <text x="200" y="40" fill="#504e49" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">WHERE THE KERNEL ACTUALLY LIVES</text>
-  <line x1="80" y1="52" x2="880" y2="52" stroke="#1B365D" stroke-width="0.8"/>
+  <text x="80" y="40" fill="var(--fig-focal-stroke)" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
+  <text x="200" y="40" fill="var(--fig-muted)" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">WHERE THE KERNEL ACTUALLY LIVES</text>
+  <line x1="80" y1="52" x2="880" y2="52" stroke="var(--fig-focal-stroke)" stroke-width="0.8"/>
 
-  <rect x="80" y="104" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="160" y="134" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">aboot</text>
-  <text x="160" y="154" text-anchor="middle" font-size="14" fill="#6b6a64">open, HHZ20h</text>
+  <rect x="80" y="104" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="160" y="134" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">aboot</text>
+  <text x="160" y="154" text-anchor="middle" font-size="14" fill="var(--fig-muted)">open, HHZ20h</text>
 
-  <rect x="80" y="208" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="160" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">boot</text>
-  <text x="160" y="258" text-anchor="middle" font-size="14" fill="#6b6a64">lk2nd only</text>
+  <rect x="80" y="208" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="160" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">boot</text>
+  <text x="160" y="258" text-anchor="middle" font-size="14" fill="var(--fig-muted)">lk2nd only</text>
 
-  <rect x="320" y="88" width="528" height="160" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.5"/>
-  <text x="344" y="120" font-size="14" font-weight="600" fill="#1B365D" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">USERDATA · EXT4 IMAGE</text>
+  <rect x="320" y="88" width="528" height="160" rx="6" fill="var(--fig-focal-fill)" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <text x="344" y="120" font-size="14" font-weight="600" fill="var(--fig-focal-stroke)" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="2">USERDATA · EXT4 IMAGE</text>
 
-  <rect x="344" y="136" width="144" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="416" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">extlinux</text>
-  <text x="416" y="186" text-anchor="middle" font-size="14" fill="#6b6a64">kernel cmdline</text>
+  <rect x="344" y="136" width="144" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="416" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">extlinux</text>
+  <text x="416" y="186" text-anchor="middle" font-size="14" fill="var(--fig-muted)">kernel cmdline</text>
 
-  <rect x="512" y="136" width="144" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="584" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">kernel</text>
-  <text x="584" y="186" text-anchor="middle" font-size="14" fill="#6b6a64">+ initramfs</text>
+  <rect x="512" y="136" width="144" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="584" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">kernel</text>
+  <text x="584" y="186" text-anchor="middle" font-size="14" fill="var(--fig-muted)">+ initramfs</text>
 
-  <rect x="680" y="136" width="144" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="752" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">rootfs</text>
-  <text x="752" y="186" text-anchor="middle" font-size="14" fill="#6b6a64">systemd, musl</text>
+  <rect x="680" y="136" width="144" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="752" y="166" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">rootfs</text>
+  <text x="752" y="186" text-anchor="middle" font-size="14" fill="var(--fig-muted)">systemd, musl</text>
 
-  <path d="M 160 168 V 208" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 156 202 L 160 208 L 164 202" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 160 168 V 208" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 156 202 L 160 208 L 164 202" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M 240 240 H 320" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 314 236 L 320 240 L 314 244" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 240 240 H 320" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 314 236 L 320 240 L 314 244" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M 488 168 H 512" fill="none" stroke="#504e49" stroke-width="1.5"/>
-  <path d="M 506 164 L 512 168 L 506 172" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 488 168 H 512" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5"/>
+  <path d="M 506 164 L 512 168 L 506 172" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M 656 168 H 680" fill="none" stroke="#504e49" stroke-width="1.5"/>
-  <path d="M 674 164 L 680 168 L 674 172" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 656 168 H 680" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5"/>
+  <path d="M 674 164 L 680 168 L 674 172" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </figure>
 {:/nomarkdown}

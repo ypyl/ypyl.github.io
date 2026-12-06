@@ -17,66 +17,66 @@ AI projects rarely fail at the model. They fail at the order things get built. T
     <desc>Five lifecycle stages run top to bottom: Discovery, Planning, Implementation, Release, Operate. At the Planning to Implementation boundary, two focal annotations mark the ordering rules: controls are designed in Phase 4 and built in Phase 6, and no production code passes the Phase 5 eval gate. A dashed line carries the outcome metric from Operate back to the baseline captured in Discovery.</desc>
     <defs>
       <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-        <circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/>
+        <circle cx="1" cy="1" r="0.9" fill="var(--fig-dot)"/>
       </pattern>
     </defs>
-    <rect width="964" height="620" fill="#f5f4ed"/>
+    <rect width="964" height="620" fill="var(--fig-canvas)"/>
     <rect width="964" height="620" fill="url(#dots)" opacity="0.55"/>
 
-    <text x="80" y="40" fill="#1B365D" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
-    <text x="200" y="40" fill="#504e49" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">LIFECYCLE STAGES AND THE TWO ORDERINGS</text>
-    <line x1="80" y1="52" x2="884" y2="52" stroke="#1B365D" stroke-width="0.8"/>
+    <text x="80" y="40" fill="var(--fig-focal-stroke)" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
+    <text x="200" y="40" fill="var(--fig-muted)" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">LIFECYCLE STAGES AND THE TWO ORDERINGS</text>
+    <line x1="80" y1="52" x2="884" y2="52" stroke="var(--fig-focal-stroke)" stroke-width="0.8"/>
 
     <!-- Stage nodes -->
-    <rect x="80" y="100" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-    <text x="160" y="130" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Discovery</text>
-    <text x="160" y="150" text-anchor="middle" font-size="14" fill="#6b6a64">who, why, metric</text>
+    <rect x="80" y="100" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+    <text x="160" y="130" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Discovery</text>
+    <text x="160" y="150" text-anchor="middle" font-size="14" fill="var(--fig-muted)">who, why, metric</text>
 
-    <rect x="80" y="196" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-    <text x="160" y="226" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Planning</text>
-    <text x="160" y="246" text-anchor="middle" font-size="14" fill="#6b6a64">cost, design, evals</text>
+    <rect x="80" y="196" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+    <text x="160" y="226" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Planning</text>
+    <text x="160" y="246" text-anchor="middle" font-size="14" fill="var(--fig-muted)">cost, design, evals</text>
 
-    <rect x="80" y="292" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-    <text x="160" y="322" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Implementation</text>
-    <text x="160" y="342" text-anchor="middle" font-size="14" fill="#6b6a64">wire and document</text>
+    <rect x="80" y="292" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+    <text x="160" y="322" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Implementation</text>
+    <text x="160" y="342" text-anchor="middle" font-size="14" fill="var(--fig-muted)">wire and document</text>
 
-    <rect x="80" y="388" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-    <text x="160" y="418" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Release</text>
-    <text x="160" y="438" text-anchor="middle" font-size="14" fill="#6b6a64">verify and roll back</text>
+    <rect x="80" y="388" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+    <text x="160" y="418" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Release</text>
+    <text x="160" y="438" text-anchor="middle" font-size="14" fill="var(--fig-muted)">verify and roll back</text>
 
-    <rect x="80" y="484" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-    <text x="160" y="514" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Operate</text>
-    <text x="160" y="534" text-anchor="middle" font-size="14" fill="#6b6a64">watch and measure</text>
+    <rect x="80" y="484" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+    <text x="160" y="514" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Operate</text>
+    <text x="160" y="534" text-anchor="middle" font-size="14" fill="var(--fig-muted)">watch and measure</text>
 
     <!-- Main path -->
-    <line x1="160" y1="164" x2="160" y2="192" stroke="#1B365D" stroke-width="1"/>
-    <path d="M154 188 L160 196 L166 188" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="160" y1="260" x2="160" y2="288" stroke="#1B365D" stroke-width="1"/>
-    <path d="M154 284 L160 292 L166 284" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="160" y1="356" x2="160" y2="384" stroke="#1B365D" stroke-width="1"/>
-    <path d="M154 380 L160 388 L166 380" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="160" y1="452" x2="160" y2="480" stroke="#1B365D" stroke-width="1"/>
-    <path d="M154 476 L160 484 L166 476" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="160" y1="164" x2="160" y2="192" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+    <path d="M154 188 L160 196 L166 188" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="160" y1="260" x2="160" y2="288" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+    <path d="M154 284 L160 292 L166 284" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="160" y1="356" x2="160" y2="384" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+    <path d="M154 380 L160 388 L166 380" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="160" y1="452" x2="160" y2="480" stroke="var(--fig-focal-stroke)" stroke-width="1"/>
+    <path d="M154 476 L160 484 L166 476" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round"/>
 
     <!-- Focal annotations, aligned with the row each one qualifies -->
-    <rect x="560" y="196" width="160" height="64" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.5"/>
-    <text x="640" y="226" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Controls first</text>
-    <text x="640" y="246" text-anchor="middle" font-size="14" fill="#6b6a64">design 4, build 6</text>
+    <rect x="560" y="196" width="160" height="64" rx="6" fill="var(--fig-focal-fill)" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+    <text x="640" y="226" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Controls first</text>
+    <text x="640" y="246" text-anchor="middle" font-size="14" fill="var(--fig-muted)">design 4, build 6</text>
 
-    <rect x="560" y="292" width="160" height="64" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.5"/>
-    <text x="640" y="322" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Eval gates build</text>
-    <text x="640" y="342" text-anchor="middle" font-size="14" fill="#6b6a64">no code past 5</text>
+    <rect x="560" y="292" width="160" height="64" rx="6" fill="var(--fig-focal-fill)" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+    <text x="640" y="322" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Eval gates build</text>
+    <text x="640" y="342" text-anchor="middle" font-size="14" fill="var(--fig-muted)">no code past 5</text>
 
-    <line x1="240" y1="228" x2="560" y2="228" stroke="#504e49" stroke-width="1"/>
-    <line x1="240" y1="324" x2="560" y2="324" stroke="#504e49" stroke-width="1"/>
+    <line x1="240" y1="228" x2="560" y2="228" stroke="var(--fig-arrow)" stroke-width="1"/>
+    <line x1="240" y1="324" x2="560" y2="324" stroke="var(--fig-arrow)" stroke-width="1"/>
 
     <!-- Outcome loop -->
-    <path d="M240 516 L904 516 L904 132 L240 132" fill="none" stroke="#504e49" stroke-width="1" stroke-dasharray="6 4"/>
-    <path d="M246 126 L240 132 L246 138" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round"/>
-    <rect x="740" y="100" width="140" height="20" fill="#f5f4ed"/>
-    <text x="746" y="116" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" fill="#6b6a64">before metric reused</text>
+    <path d="M240 516 L904 516 L904 132 L240 132" fill="none" stroke="var(--fig-arrow)" stroke-width="1" stroke-dasharray="6 4"/>
+    <path d="M246 126 L240 132 L246 138" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="740" y="100" width="140" height="20" fill="var(--fig-canvas)"/>
+    <text x="746" y="116" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" fill="var(--fig-muted)">before metric reused</text>
 
-    <text x="80" y="588" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" fill="#6b6a64">11 PHASES · 11 GATES · 36 ARTIFACTS</text>
+    <text x="80" y="588" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" fill="var(--fig-muted)">11 PHASES · 11 GATES · 36 ARTIFACTS</text>
   </svg>
 </figure>
 {:/nomarkdown}

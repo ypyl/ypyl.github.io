@@ -105,59 +105,59 @@ That is why the design is a funnel rather than a detector. Meta runs two workflo
   <desc>Dodgy diff and intent-aware probes converge into one useful probe, which passes on the parent and fails on the diff. Every other outcome is dropped. Two filters then rank the survivors, and the engineer confirms whether the behaviour change was intended.</desc>
   <defs>
     <pattern id="jitdots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/>
+      <circle cx="1" cy="1" r="0.9" fill="var(--fig-dot)"/>
     </pattern>
   </defs>
-  <rect width="944" height="420" fill="#f5f4ed"/>
+  <rect width="944" height="420" fill="var(--fig-canvas)"/>
   <rect width="944" height="420" fill="url(#jitdots)" opacity="0.55"/>
 
-  <text x="80" y="40" fill="#1B365D" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
-  <text x="200" y="40" fill="#504e49" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">TWO AIMS, ONE FUNNEL</text>
-  <line x1="80" y1="52" x2="864" y2="52" stroke="#1B365D" stroke-width="0.8"/>
+  <text x="80" y="40" fill="var(--fig-focal-stroke)" font-size="14" font-weight="600" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">FIGURE  1</text>
+  <text x="200" y="40" fill="var(--fig-muted)" font-size="14" font-family="'JetBrains Mono','SF Mono','Fira Code',Consolas,Monaco,monospace" letter-spacing="3">TWO AIMS, ONE FUNNEL</text>
+  <line x1="80" y1="52" x2="864" y2="52" stroke="var(--fig-focal-stroke)" stroke-width="0.8"/>
 
   <!-- Aims -->
-  <rect x="80" y="96" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="160" y="126" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Dodgy diff</text>
-  <text x="160" y="146" text-anchor="middle" font-size="14" fill="#6b6a64">aims at the whole diff</text>
+  <rect x="80" y="96" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="160" y="126" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Dodgy diff</text>
+  <text x="160" y="146" text-anchor="middle" font-size="14" fill="var(--fig-muted)">aims at the whole diff</text>
 
-  <rect x="80" y="224" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="160" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Intent-aware</text>
-  <text x="160" y="274" text-anchor="middle" font-size="14" fill="#6b6a64">aims at inferred risks</text>
+  <rect x="80" y="224" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="160" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Intent-aware</text>
+  <text x="160" y="274" text-anchor="middle" font-size="14" fill="var(--fig-muted)">aims at inferred risks</text>
 
   <!-- Useful probe (focal) -->
-  <rect x="288" y="160" width="160" height="64" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.5"/>
-  <text x="368" y="190" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Useful probe</text>
-  <text x="368" y="210" text-anchor="middle" font-size="14" fill="#1B365D">parent pass, diff fail</text>
+  <rect x="288" y="160" width="160" height="64" rx="6" fill="var(--fig-focal-fill)" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <text x="368" y="190" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Useful probe</text>
+  <text x="368" y="210" text-anchor="middle" font-size="14" fill="var(--fig-focal-stroke)">parent pass, diff fail</text>
 
   <!-- Filters -->
-  <rect x="496" y="160" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="576" y="190" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Two filters</text>
-  <text x="576" y="210" text-anchor="middle" font-size="14" fill="#6b6a64">Judge, then RubFake</text>
+  <rect x="496" y="160" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="576" y="190" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Two filters</text>
+  <text x="576" y="210" text-anchor="middle" font-size="14" fill="var(--fig-muted)">Judge, then RubFake</text>
 
   <!-- Engineer -->
-  <rect x="704" y="160" width="160" height="64" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1.5"/>
-  <text x="784" y="190" text-anchor="middle" font-size="18" font-weight="600" fill="#141413">Engineer</text>
-  <text x="784" y="210" text-anchor="middle" font-size="14" fill="#6b6a64">confirms intent</text>
+  <rect x="704" y="160" width="160" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-stroke)" stroke-width="1.5"/>
+  <text x="784" y="190" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-text)">Engineer</text>
+  <text x="784" y="210" text-anchor="middle" font-size="14" fill="var(--fig-muted)">confirms intent</text>
 
   <!-- Dropped -->
-  <rect x="272" y="296" width="192" height="64" rx="6" fill="#faf9f5" stroke="#6b6a64" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="368" y="326" text-anchor="middle" font-size="18" font-weight="600" fill="#6b6a64">Not a catch</text>
-  <text x="368" y="346" text-anchor="middle" font-size="14" fill="#6b6a64">no diff, flaky, new behaviour</text>
+  <rect x="272" y="296" width="192" height="64" rx="6" fill="var(--fig-node)" stroke="var(--fig-muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="368" y="326" text-anchor="middle" font-size="18" font-weight="600" fill="var(--fig-muted)">Not a catch</text>
+  <text x="368" y="346" text-anchor="middle" font-size="14" fill="var(--fig-muted)">no diff, flaky, new behaviour</text>
 
   <!-- Arrows -->
-  <path d="M 240 128 H 264 V 192 H 288" fill="none" stroke="#504e49" stroke-width="1.5"/>
-  <path d="M 282 188 L 288 192 L 282 196" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 240 256 H 264 V 192 H 288" fill="none" stroke="#504e49" stroke-width="1.5"/>
-  <path d="M 282 188 L 288 192 L 282 196" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 240 128 H 264 V 192 H 288" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5"/>
+  <path d="M 282 188 L 288 192 L 282 196" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 240 256 H 264 V 192 H 288" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5"/>
+  <path d="M 282 188 L 288 192 L 282 196" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M 448 192 H 496" fill="none" stroke="#1B365D" stroke-width="1.5"/>
-  <path d="M 490 188 L 496 192 L 490 196" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 448 192 H 496" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5"/>
+  <path d="M 490 188 L 496 192 L 490 196" fill="none" stroke="var(--fig-focal-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M 656 192 H 704" fill="none" stroke="#504e49" stroke-width="1.5"/>
-  <path d="M 698 188 L 704 192 L 698 196" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 656 192 H 704" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5"/>
+  <path d="M 698 188 L 704 192 L 698 196" fill="none" stroke="var(--fig-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M 368 224 V 296" fill="none" stroke="#6b6a64" stroke-width="1.5"/>
-  <path d="M 364 290 L 368 296 L 372 290" fill="none" stroke="#6b6a64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 368 224 V 296" fill="none" stroke="var(--fig-muted)" stroke-width="1.5"/>
+  <path d="M 364 290 L 368 296 L 372 290" fill="none" stroke="var(--fig-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </figure>
 <p class="jit-caption">Only the top branch earns an alert. The funnel, not the generator, is what turns a flood of behaviour differences into a 60% true-positive rate at the engineer's desk.</p>
