@@ -88,7 +88,7 @@ services legitimately use both.
 
 **Sync couples failure to a present owner.** The caller is standing there when the error
 arrives, so handling is immediate and explicit: retry, compensate, show the user. The price
-is paid in blocked capacity, in timeouts, and in load coupling: the dependency's slowness
+is paid in blocked capacity, in timeouts, and in <span class="term" tabindex="0" data-def="Your throughput now depends on the dependency's. When it slows, your workers block and your capacity drops, though your own code changed nothing.">load coupling</span>: the dependency's slowness
 becomes your slowness, because your workers wait on it.
 
 **Async decouples time and failure at once.** The queue absorbs both load and waiting. The
@@ -101,7 +101,7 @@ reserved"). Async accepts staleness and convergence. This is a business call: wh
 "reserved, probably" is something the product can sell.
 
 **Async moves the hard problems to the consumer.** <span class="term" tabindex="0" data-def="A delivery guarantee: a message may arrive more than once, never zero times. Duplicates are certain; losses are not.">At-least-once</span> delivery brings duplicates
-and ordering: consumers become idempotent, ordering becomes a design statement (a <span class="term" tabindex="0" data-def="First in, first out: a queue that delivers in the order it received, so a late message cannot overtake an early one.">FIFO</span> per
+and ordering: consumers become <span class="term" tabindex="0" data-def="Produces the same result whether the message arrives once or five times. The consumer-side price of at-least-once delivery.">idempotent</span>, ordering becomes a design statement (a <span class="term" tabindex="0" data-def="First in, first out: a queue that delivers in the order it received, so a late message cannot overtake an early one.">FIFO</span> per
 key, a partitioned stream), not an accident.
 
 ## Ideas worth mentioning out loud
@@ -125,7 +125,7 @@ key, a partitioned stream), not an accident.
 
 ## Red flags in an answer
 
-- "Fire and forget" with no <span class="term" tabindex="0" data-def="Dead-letter queue: where a message goes once its retries are spent, so it waits for a person instead of disappearing.">DLQ</span> and no retry policy.
+- "Fire and forget" with no <span class="term" tabindex="0" data-def="Shorthand for dead-letter queue: where a message waits for a person instead of disappearing.">DLQ</span> and no retry policy.
 - Async chosen to hide a dependency's failures rather than own them.
 - One mode for every interaction in the system.
 - The queue treated as a reliability feature by itself, with nothing behind it.

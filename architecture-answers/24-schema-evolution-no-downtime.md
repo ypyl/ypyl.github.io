@@ -9,7 +9,7 @@ permalink: /architecture-answers/24-schema-evolution-no-downtime/
 Back to [24 Architecture Questions]({% post_url 2026-11-26-architecture-questions-index %}).
 
 The question is not "run a migration tool". The axis it turns on: **how many versions of
-the shape must be readable at once**. A rolling deploy forces the answer to at least two:
+the shape must be readable at once**. A <span class="term" tabindex="0" data-def="Replacing instances in batches while the rest keep serving, so old and new code handle the same data at the same time.">rolling deploy</span> forces the answer to at least two:
 the old code and the new code read and write the same data simultaneously, for the whole
 duration of the release. Schema evolution without downtime is the discipline of designing
 for that window instead of discovering it.
@@ -76,17 +76,17 @@ gone. The cardinal sin is repurposing or renaming in place: the instant you chan
 field's meaning, every old reader is silently wrong.
 
 **Make two-version readability cheap with parser discipline.** Readers ignore unknown
-fields (forward compatibility); writers tolerate absent ones and every field has a
+fields (<span class="term" tabindex="0" data-def="Old code reads data written by new code, ignoring fields it does not recognize. Half of the two-version rule; the other half is a default for every absent field.">forward compatibility</span>); writers tolerate absent ones and every field has a
 meaningful default or an explicit "absent". With those two habits, "additive change" works
 for databases, JSON, protobuf, and event schemas alike.
 
 **Databases migrate online, not at 2 a.m. with an ALTER.** Create the new structure,
-<span class="term" tabindex="0" data-def="During the transition, both the old and the new code write both shapes, so either version can read the row.">dual-write</span> or use the database's online schema change tool (create, copy, swap), backfill
+<span class="term" tabindex="0" data-def="During the transition, both the old and the new code write both shapes, so either version can read the row.">dual-write</span> or use the database's <span class="term" tabindex="0" data-def="Build a shadow table, copy the rows into it and keep it in sync, then swap it in. A migration that never holds a blocking lock on the hot table.">online schema change tool</span> (create, copy, swap), backfill
 in the background with load-aware throttling, then drop the old. A blocking ALTER on the
 hot table is downtime, whatever the maintenance window calls it.
 
 **Streams and queues extend the window.** A consumer lagging by hours reads shapes the
-producer retired hours ago. Schema registries with compatibility rules are the
+producer retired hours ago. <span class="term" tabindex="0" data-def="A service holding every schema version and rejecting any change a live consumer could not read. The two-version window, enforced before the deploy instead of after the incident.">Schema registries</span> with compatibility rules are the
 enforcement: the registry rejects the change that would strand a live consumer, before
 it ships.
 

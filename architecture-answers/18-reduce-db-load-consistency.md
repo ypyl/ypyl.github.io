@@ -66,7 +66,7 @@ not by lag itself, but by making a current-needing decision from a behind copy.
 ## What the answer should contain
 
 **Enumerate the read classes first.** Each class gets a staleness tolerance: read-your-writes
-(zero for the user's own writes), session-sticky, seconds-tolerant, minutes-tolerant
+(zero for the user's own writes), <span class="term" tabindex="0" data-def="The user's reads stay on the copy their session was pinned to, so their own view keeps moving forward even while other copies lag.">session-sticky</span>, seconds-tolerant, minutes-tolerant
 analytics. This table is the entire safety argument: offloading is safe exactly where the
 table says it is, and nowhere else.
 
@@ -76,7 +76,7 @@ current-needing reads, and nothing else.
 
 **Solve <span class="term" tabindex="0" data-def="A user who just saved sees the save on the next read, not the older state.">read-your-writes</span> with a token, not with hope.** After a write, the user's next read
 either goes to the primary or waits for the replica to pass the write's position
-(catch-up token / session pinning). Without this, users see their own writes vanish and
+(<span class="term" tabindex="0" data-def="A marker carrying the write's position, so the next read can wait until a copy has passed it. Makes read-your-writes a bounded wait instead of a guess.">catch-up token</span> / session pinning). Without this, users see their own writes vanish and
 support tickets arrive before the lag does.
 
 **Guard the decision reads.** The dangerous pattern is not the stale display; it is
@@ -97,7 +97,7 @@ entry either.
 - A replica answers from the recent past. Some decisions can act on the past (a profile page
   can be a minute old); others cannot (charging a card needs the current balance). The
   design's job is keeping those two kinds of reads on different paths.
-- Replication lag is not an anomaly to apologize for; it is a number you measure and <span class="term" tabindex="0" data-def="Reads that must be current go to the primary; everything else goes to the replica, whatever its measured lag happens to be at the moment.">route around</span>, like cache staleness. A replica 200 ms behind can serve a profile page; it cannot serve a balance.
+- <span class="term" tabindex="0" data-def="How far a replica sits behind the primary, in time or log position. A number to measure and route by, not an anomaly to apologize for.">Replication lag</span> is not an anomaly to apologize for; it is a number you measure and <span class="term" tabindex="0" data-def="Reads that must be current go to the primary; everything else goes to the replica, whatever its measured lag happens to be at the moment.">route around</span>, like cache staleness. A replica 200 ms behind can serve a profile page; it cannot serve a balance.
 - Most 'database load problems' are really 'every read goes to the primary' problems
   mislabeled as a hardware problem.
 

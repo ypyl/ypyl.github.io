@@ -87,11 +87,11 @@ not `UserManager`. A read-shaped name on a call that writes is a lie with good i
 type that states the outcome, and errors that are visible in the signature (typed exceptions,
 a result type), not thrown from three layers below.
 
-**No hidden effects.** If the call writes, sends, or blocks for seconds, the name must say so,
+**No <span class="term" tabindex="0" data-def="Work the call performs that its name does not announce: the write, the message sent, the block for seconds. The caller predicts a return value and learns the rest in production.">hidden effects</span>.** If the call writes, sends, or blocks for seconds, the name must say so,
 or the call must be split. The figure is the failure mode: one predicted return, three
 invisible effects.
 
-**Defaults are the most-read line of the API.** A surprising default is multiplied by every
+**<span class="term" tabindex="0" data-def="The value used when the caller passes nothing. Every silent call site inherits it, wrong or right, which makes it the most consequential line in the signature.">Defaults</span> are the most-read line of the API.** A surprising default is multiplied by every
 call site that does not override it. Pick the default the 90% case would have written out
 loud.
 
@@ -99,7 +99,7 @@ loud.
 returns null in another, the reader is surprised once per component. Consistency across the
 surface is cheaper than cleverness inside one call.
 
-**Discipline matters most at boundaries.** In-process, a teammate can always open the file and check.
+**Discipline matters most at <span class="term" tabindex="0" data-def="Where the caller cannot open the file and check: a published API, an SDK, another team's repo. Free to be sloppy in-process, expensive here.">boundaries</span>.** In-process, a teammate can always open the file and check.
 At a published API they cannot, so least-surprise discipline matters most exactly where the
 reader is blind.
 

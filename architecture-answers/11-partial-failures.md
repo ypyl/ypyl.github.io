@@ -64,7 +64,7 @@ pretend nothing is missing.
 
 ## What the answer should contain
 
-**Three postures, chosen per feature.** Fail-all: the page refuses to render; correct, and
+**Three postures, chosen per feature.** <span class="term" tabindex="0" data-def="Refuse the whole response when any dependency is missing. Honest, and the availability of the page becomes the product of every dependency it calls.">Fail-all</span>: the page refuses to render; correct, and
 the availability cost is real. Partial-and-marked: render without the missing panel, with
 the gap labeled; honest and usually right. Partial-and-silent: render without it and say
 nothing; this is the one that is always wrong, because it presents an incomplete answer as
@@ -75,8 +75,7 @@ page without recommendations is a page; a checkout without a stock answer is not
 Write the table before the incident, because deciding during the incident means deciding
 under time pressure with no data.
 
-**Give every fan-out call its own timeout.** One per dependency, and one page-level
-deadline above them: the page does not wait for its slowest optional panel. A missing answer
+**Give every fan-out call its own timeout.** One per dependency, and one <span class="term" tabindex="0" data-def="One total wait budget for the response, owned above the individual calls. Each dependency's timeout is set inside it, so a slow optional panel cannot spend the page's whole wait.">page-level deadline</span> above them: the page does not wait for its slowest optional panel. A missing answer
 arrives as a value ("absent, budget spent") into the assembly, not as an exception that
 kills it.
 
@@ -97,7 +96,7 @@ poisons trust and, worse, downstream logic that assumes the answer is whole.
 - The engineering half is timeouts and missing-value markers; the judgment half is the
   table of which panels are optional. Write the table before the incident, because deciding
   during it means deciding under time pressure with no data.
-- Availability composes multiplicatively: five dependencies at 99.5% give about 97.5% if
+- Availability <span class="term" tabindex="0" data-def="Product, not average: five dependencies at 99.5% each give about 97.5% when any one failure fails all five. Every call added to the fan-out lowers the ceiling.">composes multiplicatively</span>: five dependencies at 99.5% give about 97.5% if
   any failure fails all. Fail-all is a choice to multiply fragility; make it per panel,
   not per system.
 - The fan-out shape makes the decision cheap: an aggregation point exists, so it is the
@@ -109,7 +108,7 @@ poisons trust and, worse, downstream logic that assumes the answer is whole.
   it; a labeled gap is honest, an interpolated value is a lie with good intentions.
 - *When is fail-all correct?* Anything money- or safety-adjacent, and any feature whose
   absence makes the page legally or functionally wrong.
-- *How do you test it?* Fault injection: kill or delay each dependency in turn and assert
+- *How do you test it?* <span class="term" tabindex="0" data-def="Break a dependency on purpose: kill it, delay it, return errors. Asserts the posture the design promised instead of the one the code happens to fall into.">Fault injection</span>: kill or delay each dependency in turn and assert
   the posture that was designed, not the one that happens.
 
 ## Red flags in an answer

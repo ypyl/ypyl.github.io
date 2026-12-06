@@ -29,7 +29,7 @@ drift.
 
 **Invariants are the first question.** Money, references, and aggregates that must hold:
 a relational database enforces them at the only place every writer passes through. In a
-document store, "schema-on-read" really means the schema moves into every reader, with no
+document store, "<span class="term" tabindex="0" data-def="The shape of a record is interpreted by each reader at query time instead of enforced by the store. In practice the schema moves into every reader, and nobody can see it in one place.">schema-on-read</span>" really means the schema moves into every reader, with no
 constraint anywhere: three services, three subtly different assumptions, drift by record.
 
 **Unknown queries are the second question.** Relational plus SQL is an exploration tool:
@@ -45,11 +45,11 @@ removes a whole class of mapping code.
 
 **The hybrid is the honest default.** A relational core with JSON columns for the loose
 shapes, a search engine beside it for the query shapes neither store answers well. Most
-real systems are polyglot per query class, not per fashion; the modern relational engines
+real systems are <span class="term" tabindex="0" data-def="One store per query class, each doing what it is good at. Not one store per team's preference, and not per fashion.">polyglot</span> per query class, not per fashion; the modern relational engines
 make the core-plus-blobs option cover a surprising share of both worlds.
 
 **Migrations are part of the price.** Relational: explicit, painful, planned in steps
-(expand, migrate, contract). Document: deferred, and the debt lands in every reader that must now tolerate
+(<span class="term" tabindex="0" data-def="Three deploys in order: add the new shape beside the old, backfill and switch the readers, then drop the old. How a schema change lands without downtime.">expand, migrate, contract</span>). Document: deferred, and the debt lands in every reader that must now tolerate
 five shapes of the same record. Deferred schema debt compounds faster than migration pain.
 
 ## Ideas worth mentioning out loud
@@ -65,7 +65,7 @@ five shapes of the same record. Deferred schema debt compounds faster than migra
 
 - *Aren't document transactions enough now?* Single-document ones, often; cross-document
   ones with real isolation, rarely at scale. If your invariants span documents, the answer
-  is sagas of local steps with compensations, which is a much heavier price than a foreign key.
+  is sagas of local steps with compensations, which is a much heavier price than a <span class="term" tabindex="0" data-def="A constraint that has the database enforce that the referenced row exists. What a document store turns back into application code.">foreign key</span>.
 - *What about performance?* Document fetches of one aggregate are genuinely faster than
   reassembling joins; it is the cross-aggregate queries where the bill arrives.
 - *Can I get both?* Mostly yes: relational core, JSON columns, and a projection pipeline

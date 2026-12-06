@@ -115,12 +115,12 @@ mean the wrong level of enforcement was picked for the contention profile.
 
 ## Ideas worth mentioning out loud
 
-- "A race is two writers and no arbiter. Name the invariant, then pick the cheapest arbiter
+- "A race is two writers and no <span class="term" tabindex="0" data-def="Whatever decides which write wins: the lock, the version check, the queue partition. A race is two writers with nothing between them.">arbiter</span>. Name the invariant, then pick the cheapest arbiter
   that still holds it at your throughput."
 - Shard the arbiter: one queue partition or actor per key turns a global bottleneck into N
   independent ones.
 - Optimistic concurrency scales beautifully until about one in ten writers loses its round;
-  then the retry storm arrives, and the timeouts, connection pools, and retry caps you set
+  then the <span class="term" tabindex="0" data-def="Many writers retrying at once after losing an optimistic check. The retries add load to the exact contention that caused them, so the storm worsens what it answers.">retry storm</span> arrives, and the timeouts, connection pools, and retry caps you set
   start absorbing it instead of the database.
 
 ## Follow-ups to expect

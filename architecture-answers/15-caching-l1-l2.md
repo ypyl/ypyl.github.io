@@ -83,10 +83,10 @@ reverse, and L1 entries carry a shorter <span class="term" tabindex="0" data-def
 mechanism (write the DB, then bust or update the key); the TTL catches what the mechanism
 misses. Order matters: update the source, then the cache, never cache-first.
 
-**The herd is the failure mode.** When a hot key expires, every instance misses together
+**The <span class="term" tabindex="0" data-def="The thundering herd: one expiry wakes every waiter at the same instant, so N instances send the same miss to the origin together. A synchronization problem that looks like a traffic spike.">herd</span> is the failure mode.** When a hot key expires, every instance misses together
 and the origin receives the same query N times at once. Three fixes, in order of strength:
-single-flight (one request refreshes, the rest of the herd waits for its result), jittered
-TTLs (instances expire at different times), and probabilistic early refresh (refresh before
+<span class="term" tabindex="0" data-def="One request per key refreshes it while the rest wait for that result. Turns a herd into a single query, at the cost of latency for everyone who waited.">single-flight</span> (one request refreshes, the rest of the herd waits for its result), jittered
+TTLs (instances expire at different times), and <span class="term" tabindex="0" data-def="The cache refreshes a hot key before it expires, with a probability that rises as expiry nears, so instances never expire the same key at the same instant.">probabilistic early refresh</span> (refresh before
 expiry under load).
 
 **Do not cache what cannot be shared.** Per-request, per-user-session data in a shared cache
@@ -109,7 +109,7 @@ poisoning readers.
 
 - *Why not invalidate everything on deploy?* It is a deliberate herd. Invalidate per class,
   with the herd protections on.
-- *Read-through, <span class="term" tabindex="0" data-def="The cache is updated as part of the write, not on the next read. Write-behind queues that update and accepts a small loss window.">write-through</span>, or write-behind?* Read-through for read-heavy, write-through
+- *<span class="term" tabindex="0" data-def="On a miss, the cache loads the value from the origin and keeps it. The default pattern for read-heavy data, because the read path never has to write.">Read-through</span>, <span class="term" tabindex="0" data-def="The cache is updated as part of the write, not on the next read. Write-behind queues that update and accepts a small loss window.">write-through</span>, or write-behind?* Read-through for read-heavy, write-through
   when the cache must track writes, write-behind only when a bounded loss window is
   acceptable and stated.
 - *How do you find the hot keys?* Access logs and cache hit counters by key, top-N

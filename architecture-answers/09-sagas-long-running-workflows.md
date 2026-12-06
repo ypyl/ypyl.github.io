@@ -11,7 +11,7 @@ Back to [24 Architecture Questions]({% post_url 2026-11-26-architecture-question
 The question is not "how do you sequence steps". The axis it turns on: **who compensates when
 step four fails, and whether compensation is a real business action**. A saga is a sequence of
 local transactions, each committing on its own, with no global rollback. When step four fails,
-consistency is restored by running compensations backward: the design, not the database,
+consistency is restored by running <span class="term" tabindex="0" data-def="The forward business action that undoes a completed step when a later one fails: release, refund, cancel. Not a rollback, and not a DELETE.">compensations</span> backward: the design, not the database,
 owns the undo.
 
 {::nomarkdown}
@@ -74,7 +74,7 @@ There is no rollback; there is only a plan for going backward.
 
 **Every step declares its compensation before it runs.** Reserve declares release, charge
 declares refund, ship declares cancel. Some steps cannot be compensated at all (the email
-sent, the goods delivered): place them last, or design a pivot action (accept the state and
+sent, the goods delivered): place them last, or design a <span class="term" tabindex="0" data-def="The point after which the workflow can only move forward: the state is accepted and the saga finishes differently instead of undoing anything.">pivot action</span> (accept the state and
 finish differently) instead of pretending an undo exists.
 
 **Compensations are real business actions.** A refund moves money through a payment provider;

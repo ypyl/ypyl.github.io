@@ -65,7 +65,7 @@ write.
 
 ## What the answer should contain
 
-**Claim the honest name first.** Effectively-once: at-least-once delivery plus an idempotent
+**Claim the honest name first.** <span class="term" tabindex="0" data-def="At-least-once delivery plus an idempotent write. The honest name for the guarantee, because delivery itself cannot be exactly-once.">Effectively-once</span>: at-least-once delivery plus an idempotent
 effect. Anyone claiming exactly-once delivery is describing a closed system without failures,
 retries, or clocks.
 
@@ -79,7 +79,7 @@ atomic write, or a crash between them reintroduces the duplicate. In stream proc
 means committing the consumer offset with the output, in the same transaction, so a replay
 recognizes its own work.
 
-**Fence the zombies.** Every guard above assumes one active writer per key. A <span class="term" tabindex="0" data-def="Redistributing partitions among the consumers in a group, triggered by a member joining, leaving, or being presumed dead.">rebalance</span> can
+**Fence the <span class="term" tabindex="0" data-def="A consumer presumed dead that comes back, after a GC pause or a partition. It still believes it owns the partition it lost, so it writes its result again.">zombies</span>.** Every guard above assumes one active writer per key. A <span class="term" tabindex="0" data-def="Redistributing partitions among the consumers in a group, triggered by a member joining, leaving, or being presumed dead.">rebalance</span> can
 make two: a consumer stalls in a long GC pause, its partition is reassigned, it wakes, and
 writes its result as well. The key store cannot tell which of the two is current, so each
 writer carries a <span class="term" tabindex="0" data-def="A number the store hands out per lock or producer generation and checks on every write, so a writer whose generation has been superseded is rejected even if it still thinks it owns the work.">fencing token</span> (a generation number) and the store rejects any write

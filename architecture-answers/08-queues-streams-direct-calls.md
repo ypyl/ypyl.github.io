@@ -81,7 +81,7 @@ Cheap to operate per message, but there is no going back: no replay, no late joi
 rebuilding state from it.
 
 **Stream: history and order.** An ordered, replayable log of facts. Consumers keep their own
-cursor, can join late, can re-read everything, and can rebuild a view from scratch. This is
+<span class="term" tabindex="0" data-def="Where a consumer has read up to in the log, kept by the consumer itself. That ownership is what makes replay, late joins and rebuilds possible.">cursor</span>, can join late, can re-read everything, and can rebuild a view from scratch. This is
 what feeds read models, audit trails, and analytics. Heavier to operate, and it pays for
 itself the first time you rebuild a consumer without asking the producers for anything.
 
@@ -93,7 +93,7 @@ and almost no business needs it either.
 
 - "A queue moves work; a stream moves truth. Confusing the two is how systems end up
   trying to rebuild their database from a to-do list."
-- A stream can masquerade as a queue (consumer groups): decide which you are using, because
+- A stream can masquerade as a queue (<span class="term" tabindex="0" data-def="Workers splitting a log's partitions between them, each holding its own cursor. The log then behaves like a queue per partition, without losing history.">consumer groups</span>): decide which you are using, because
   the ops story differs: <span class="term" tabindex="0" data-def="How long the log keeps old records. It bounds how far back a late consumer can re-read.">retention</span>, lag monitoring, rebuilds.
 - Direct calls inside a loop are fan-out done the slow way. A queue turns that loop into
   parallel consumers.

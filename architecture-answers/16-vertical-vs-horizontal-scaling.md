@@ -67,18 +67,18 @@ against a measured constraint; the wrong direction buys hardware and changes not
 ## What the answer should contain
 
 **Diagnose the constraint before choosing a direction.** CPU, memory, I/O, connections,
-locks: which one saturates first under load? Scaling out a memory-bound system multiplies
+locks: which one saturates first under load? <span class="term" tabindex="0" data-def="Horizontal scaling: more instances of the same size. It converts a capacity problem into a partitioning problem, which is why splittability decides whether it works.">Scaling out</span> a memory-bound system multiplies
 the leak; scaling up a CPU-bound system wastes the money a second instance would have
 spent better. The saturation measurement is the entire basis of the decision.
 
-**Splittability is the real question for scale-out.** The workload splits if requests are
+**<span class="term" tabindex="0" data-def="Whether the workload can be divided across machines at all: independent requests, state that partitions by key, no invariant demanding a single writer. It decides scale-out before instance count does.">Splittability</span> is the real question for scale-out.** The workload splits if requests are
 independent, state is shareable or partitionable by key, and no single-writer invariant
 demands one owner. Stateless services split trivially; stateful ones split only after the
 state is partitioned or moved out of the request path (session store, cache, database).
 
 **Vertical is a legitimate, temporary answer.** No code change, minutes of work, and the
 right move for a state-bound single node or a small load. Its costs are the ceiling (the
-biggest box exists), the single failure domain, and price growth that stays linear while the
+biggest box exists), the <span class="term" tabindex="0" data-def="One machine means one outage point: when it fails, everything on it fails, and no amount of CPU or RAM removes that.">single failure domain</span>, and price growth that stays linear while the
 box grows quadratically. Buy it knowingly, with a plan for what comes next.
 
 **Check the cheaper fixes first.** The hot path is usually the problem, not the fleet size:
@@ -104,7 +104,7 @@ box rather than more fragile than it.
 
 - *How do you handle stateful services?* Partition by key, or externalize the
   state to a store whose job is holding it, and keep the service itself stateless.
-- *Sticky sessions or shared session stores?* Shared store; sticky sessions pin load and
+- *Sticky sessions or shared session stores?* Shared store; <span class="term" tabindex="0" data-def="The balancer sends each user to the same instance. Session state keeps working, and load pins itself to a node that can no longer be replaced freely.">sticky sessions</span> pin load and
   make deploys fragile.
 - *Autoscaling?* Splittability first, then warm-up time matters: an instance that joins
   cold is capacity that is not there yet, however many replicas it has.

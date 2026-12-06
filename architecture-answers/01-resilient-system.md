@@ -98,7 +98,7 @@ operations that are safe to repeat, or make them safe with an <span class="term"
 synchronous retries are how a struggling dependency turns into a dead one: your retries are
 its load.
 
-**Circuit breaker.** When the failure rate crosses a threshold, stop calling, fail fast, and
+**<span class="term" tabindex="0" data-def="Stop calling once the failure rate crosses a threshold, fail fast, then probe. Three states, closed, open and half-open, and the probe is what closes it again.">Circuit breaker</span>.** When the failure rate crosses a threshold, stop calling, fail fast, and
 probe occasionally until it recovers. It is the global version of the attempt budget: instead
 of every request spending its own retries against a dead dependency, one mechanism spends them
 for everyone.
@@ -127,7 +127,7 @@ dies slowly instead of failing fast.
 
 ## Follow-ups to expect
 
-- *How do you pick the timeout value?* Measure the dependency's p99, budget from the caller's
+- *How do you pick the timeout value?* Measure the dependency's <span class="term" tabindex="0" data-def="The 99th percentile latency: 99 percent of calls finish faster than this. The number a timeout has to survive, because the average hides the tail that hurts.">p99</span>, budget from the caller's
   own deadline downward, never upward from the dependency's promise.
 - *What if every client retries at once?* Jitter, caps, and the circuit breaker; this is the
   retry-storm question in disguise.

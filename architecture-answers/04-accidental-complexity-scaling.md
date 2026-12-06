@@ -75,7 +75,7 @@ target, the consistency level, the availability number. Every mechanism beyond t
 accidental by definition. You cannot refuse accidental complexity you have not separated from
 the essential kind.
 
-**Fix the class, not the instance.** A point fix patches one occurrence and leaves the class
+**Fix the class, not the instance.** A <span class="term" tabindex="0" data-def="Repairs this occurrence and leaves the failure mode armed for the next one. The opposite of fixing the class.">point fix</span> patches one occurrence and leaves the class
 armed for the next incident. The question for every hotfix review: does this remove the
 failure mode, or only this sighting of it?
 
@@ -86,7 +86,7 @@ understand N-1 mechanisms before it.
 
 **Delete more than you add.** When a fix obsoletes an older mechanism, delete the older one
 in the same quarter. A mechanism nobody is paid to remove never leaves on its own; that is
-the ratchet in one sentence.
+the <span class="term" tabindex="0" data-def="One-way accumulation: every incident adds a mechanism, and none is removed unless the removal is scheduled like work.">ratchet</span> in one sentence.
 
 **Prefer boring, standard mechanisms.** Cache, queue, read replica, known library. Their
 interaction behavior is documented and predictable. Bespoke mechanisms carry undocumented
@@ -112,7 +112,7 @@ ratchet is invisible until the onboarding doc gives up.
 - *How do you spot it in code review?* A change whose only job is to make another change work
   is accidental; the smell is a fix with a fix.
 - *Doesn't real scale demand real mechanisms?* It demands some: sharding, replication,
-  backpressure. Accidental is the third queue standing next to the two the requirements
+  <span class="term" tabindex="0" data-def="Telling the producer to slow down or be refused, instead of buffering what it sends. The only mechanism that caps a producer's rate rather than absorbing it.">backpressure</span>. Accidental is the third queue standing next to the two the requirements
   actually asked for.
 
 ## Red flags in an answer

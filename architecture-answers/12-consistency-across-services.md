@@ -68,7 +68,7 @@ which team has the table today. Everything else holding that data is a projectio
 that is consistent only by a stated policy, never by hope.
 
 **Propagate by events, atomically with the commit.** The owner appends the fact to a log as
-part of committing it (the outbox pattern: the business row and the event land in one local
+part of committing it (the <span class="term" tabindex="0" data-def="Write the business row and its event in one local transaction, then relay the event out. A single commit, so the event cannot be lost by a second call that fails after the first succeeded.">outbox pattern</span>: the business row and the event land in one local
 transaction). Consumers build and update their copies from the log, which is why the
 transport has to be a log and not a queue: a late consumer needs to re-read from its own
 position.
@@ -87,7 +87,7 @@ the service boundaries are wrong, the lost-update races are back, and no pattern
 the design until ownership is reassigned.
 
 **Invariants spanning services become sagas.** "Order charged implies stock decremented"
-cannot be a distributed transaction in most realistic stacks; it becomes a saga of local
+cannot be a distributed transaction in most realistic stacks; it becomes a <span class="term" tabindex="0" data-def="A long-running workflow split into local steps, each with a declared compensation that undoes it when a later step fails. What replaces a distributed transaction when the stack will not carry one.">saga</span> of local
 steps with declared compensations, or the invariant moves inside one owner's service, where
 a plain
 transaction can hold it.
@@ -103,7 +103,7 @@ transaction can hold it.
 
 ## Follow-ups to expect
 
-- *What about two-phase commit?* It holds locks on every participant across network
+- *What about <span class="term" tabindex="0" data-def="A coordinator has every participant prepare, then tells them all to commit. Holds locks across network round-trips, and makes the coordinator itself a failure domain.">two-phase commit</span>?* It holds locks on every participant across network
   round-trips and makes the coordinator a failure domain, so in most stacks the short answer
   is "locks across a network for a benefit the business cannot see".
 - *How do you find the owner?* Domain boundaries: the fact belongs to the service whose

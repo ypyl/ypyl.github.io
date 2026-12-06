@@ -61,7 +61,7 @@ wait, the caller pays for it, in blocked workers and fired timeouts.
 
 **Measure at the caller, because that is where slowness becomes someone's problem.** The
 metric that matters is time spent per dependency at the call site: per-hop durations in
-distributed tracing, and blocked worker or connection counts. A callee reporting a healthy
+<span class="term" tabindex="0" data-def="One trace id carried across every hop, so a request's total wait is split per service and the slow one is named instead of argued about.">distributed tracing</span>, and blocked worker or connection counts. A callee reporting a healthy
 p99 of 200 ms can still be slow to a caller that only allows it 50 ms.
 
 **The <span class="term" tabindex="0" data-def="The 99th percentile latency: 99 percent of requests finish faster than this. Averages hide the slow tail; p99 is the tail.">p99</span> only means something against the timeout for that call.** 300 ms is
@@ -73,8 +73,8 @@ timeouts firing as the confirmed case.
 the slow service in one look; per-service dashboards invite a debate about whose average
 looks worse. The argument usually ends when someone shows the trace.
 
-**Isolate the wait.** A separate pool per dependency (bulkhead:
-slow drains only its pool), circuit breakers that trip on slow-response ratio, not just
+**Isolate the wait.** A separate pool per dependency (<span class="term" tabindex="0" data-def="One pool per dependency, so a saturated one starves only itself. Named for ship compartments: the breach stays inside the section that took it.">bulkhead</span>:
+slow drains only its pool), <span class="term" tabindex="0" data-def="Stops calling a dependency once its failures or slow responses pass a ratio, then lets a probe through after a cooling period. Trips on latency, not only on errors.">circuit breakers</span> that trip on slow-response ratio, not just
 errors, and <span class="term" tabindex="0" data-def="Refusing or dropping work as capacity runs out, so the system stays fast for what it accepts instead of slow for everything. A bounded queue and an early 503 are both load shedding.">load shedding</span> at the edge when the fleet is saturated. Retrying a slow
 dependency is adding load to the thing you are waiting on: never.
 

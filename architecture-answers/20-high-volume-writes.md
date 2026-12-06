@@ -91,7 +91,7 @@ in order" (so partition by key), and almost none need a global sequence. Global
 ordering caps throughput at one serialization point for no business-visible benefit. If
 someone demands it, make them name the decision that breaks without it.
 
-**Shape the storage for writes.** Append-only inserts beat in-place updates on hot tables;
+**Shape the storage for writes.** <span class="term" tabindex="0" data-def="Inserts only, never updates in place: no random writes on the hot path, and old versions age out instead of being overwritten.">Append-only</span> inserts beat in-place updates on hot tables;
 partition by time or key so no single structure takes all writes; index minimally, because
 every index is a write tax. The schema is a write-path decision, not just a read-path one.
 
@@ -108,7 +108,7 @@ the way down.
 
 - "High-volume writes trade three things against each other: durability, ordering, latency.
   The data class picks the trade: clickstream buys throughput, money buys durability."
-- The write amplifiers are the silent killers: indexes, synchronous replicas, fsync per
+- The <span class="term" tabindex="0" data-def="One logical write becoming several physical ones: every index, every synchronous replica, every per-record flush. Why a schema that looks fast turns out slow.">write amplifiers</span> are the silent killers: indexes, synchronous replicas, fsync per
   record. Removing one is worth more than adding a shard.
 - Test the ack point claim by killing the process: whatever the vendor slide says, the
   crash test decides what was durable.

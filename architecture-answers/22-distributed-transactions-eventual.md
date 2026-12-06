@@ -74,7 +74,7 @@ refuses the intermediate state outright; the other accepts it and cleans up by p
 ## What the answer should contain
 
 **Know what a distributed transaction actually costs.** Two-phase commit holds locks on
-every participant across network round-trips, makes the coordinator a failure domain, and
+every participant across network round-trips, makes the <span class="term" tabindex="0" data-def="The node running the commit protocol: it asks every participant to prepare, then tells them all to commit. Its own crash leaves them all waiting, which is why 2PC adds a failure domain.">coordinator</span> a failure domain, and
 turns one participant's crash into everyone's waiting. Throughput falls to the speed of the
 slowest, most locked participant. It is atomic, and the price is a system-wide pause on
 every failure.
@@ -96,7 +96,7 @@ a plain local transaction holds it. Sell the seat atomically in one place, then 
 everything else by events. Distributed transactions are usually the answer to an
 invariant that was allowed to span two services by accident, when it belonged to one owner.
 
-**The reservation pattern is the middle road.** Reserve locally and atomically (one
+**The <span class="term" tabindex="0" data-def="Reserve the scarce thing atomically in the one place that owns it, confirm the rest asynchronously, release on timeout. The user's answer is correct at every instant; only the rest converges.">reservation pattern</span> is the middle road.** Reserve locally and atomically (one
 owner), confirm the rest asynchronously, release on timeout. The user-facing answer is
 correct at every instant; the distributed part is convergence, not correctness.
 

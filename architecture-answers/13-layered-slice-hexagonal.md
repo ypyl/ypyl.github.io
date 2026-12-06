@@ -81,7 +81,7 @@ and the constant temptation to grow a "common" module that quietly becomes a new
 everyone depends on. Discipline: a thin shared kernel, deliberately starved.
 
 **Hexagonal: the domain never learns the technology.** The core holds the business rules
-and exposes <span class="term" tabindex="0" data-def="The core's declared interfaces: the shapes it accepts and emits, blind to what delivers them.">ports</span>; adapters translate HTTP, databases, and message brokers into them.
+and exposes <span class="term" tabindex="0" data-def="The core's declared interfaces: the shapes it accepts and emits, blind to what delivers them.">ports</span>; <span class="term" tabindex="0" data-def="The code that speaks one technology, HTTP, SQL or a broker, and translates it into the core's ports. Replacing it rewires the application without touching the business rules.">adapters</span> translate HTTP, databases, and message brokers into them.
 Swapping an adapter touches the core not at all, and the core is testable without
 infrastructure. The cost is ceremony: for a <span class="term" tabindex="0" data-def="Create, read, update, delete: an app whose logic is mostly moving fields in and out of a form, with few business rules to protect.">CRUD</span> app with two rules, ports and adapters buy
 indirection with nothing to protect.
@@ -91,7 +91,7 @@ win. The delivery technology churns (framework migration, DB swap, adding a mess
 hexagonal wins. Small team, simple CRUD: layered is honest and cheap. And they compose:
 hexagonal inside a vertical slice is a common, sound combo.
 
-**The test is the drag metric.** For the last ten features: how many files did each touch,
+**The test is the <span class="term" tabindex="0" data-def="Files touched per feature, and how many of those files were about something else. A cheap measurement of whether the architecture fits the changes that actually arrive.">drag metric</span>.** For the last ten features: how many files did each touch,
 and how many of those were about something else? That number, trended, tells you more than
 any diagram.
 
@@ -99,8 +99,7 @@ any diagram.
 
 - "Architecture is a bet on which kind of change will be frequent. Layers bet on technology
   churn, slices bet on feature churn, hexagonal bets the domain outlives its adapters."
-- Organizing a team by layers guarantees that every feature needs three teams. Conway's
-  law, at code level.
+- Organizing a team by layers guarantees that every feature needs three teams. <span class="term" tabindex="0" data-def="A system's structure comes to mirror the communication structure of the team that built it, whether or not anyone designed it that way.">Conway's law</span>, at code level.
 - The shared "commons" module is where all three architectures go to die.
 
 ## Follow-ups to expect

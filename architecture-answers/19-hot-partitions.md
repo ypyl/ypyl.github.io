@@ -65,7 +65,7 @@ problem is that nothing spreads.
 **Diagnose before fixing, because the fixes are not interchangeable.** A key hotspot means
 one item absorbs the traffic; a tenant hotspot means one customer outgrew their slice; a
 time-window hotspot means the current bucket takes all the writes. Monitor per-partition
-load and alert on skew (max/mean), because the average is exactly the number that looks
+load and alert on <span class="term" tabindex="0" data-def="The busiest partition's load measured against the average. The average is the number that keeps looking healthy while one partition burns.">skew (max/mean)</span>, because the average is exactly the number that looks
 fine while one partition burns.
 
 **Hot key: scatter and merge.** Split the hot key into N subkeys (<span class="term" tabindex="0" data-def="Appending a random number to a key so its writes land on N different partitions instead of one. Reads must then gather all N back.">salted</span>), read all N in
@@ -84,7 +84,7 @@ partitions stop costing. A pathological spike (a flash event landing in one minu
 salted like a hot key: write to N sub-buckets of the current window and merge on read.
 
 **Re-keying is the last resort with a plan.** If the partition key itself is the defect
-(low <span class="term" tabindex="0" data-def="How many distinct values a column has. Low cardinality (status, country) makes a poor partition key; high cardinality (user id, order id) spreads evenly.">cardinality</span>, bad hash input), re-keying means a migration: dual-write or backfill,
+(low <span class="term" tabindex="0" data-def="How many distinct values a column has. Low cardinality (status, country) makes a poor partition key; high cardinality (user id, order id) spreads evenly.">cardinality</span>, bad hash input), re-keying means a migration: <span class="term" tabindex="0" data-def="Writing to the old and new place at once during a migration, so both stay current until the cutover, with a plan for writes that land in between.">dual-write</span> or backfill,
 consistent hashing to limit the blast radius, and a rollback. Choose keys with the traffic
 shape in mind from the start: high cardinality, stable under the real query
 patterns.

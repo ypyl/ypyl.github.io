@@ -74,7 +74,7 @@ between the ledger and the truth that is discovered exactly when the audit is ne
 
 **The byproduct is the design goal.** The audit must be produced by the same event that
 changes the state, so disagreement becomes structurally impossible. Three mechanisms, in
-order of app-code cost: the outbox (the business row and the audit event commit in one
+order of app-code cost: the <span class="term" tabindex="0" data-def="Write the business row and the audit event in one local transaction, then relay the event out. Neither can exist without the other.">outbox</span> (the business row and the audit event commit in one
 local transaction, a relay publishes them); <span class="term" tabindex="0" data-def="Change data capture: reading the database's own replication log and turning each change into an event, so nothing has to be instrumented in application code.">CDC</span> (the database's own log becomes the audit
 source, zero application code, and it catches rogue writes including manual SQL);
 temporal tables or triggers inside the database (history commits with the row).
@@ -84,12 +84,12 @@ or lags, and the ledger now disagrees with the truth. The drift is invisible unt
 audit is opened, which is the moment agreement is the entire point of having one.
 
 **Append-only, always.** Audit records are written once and never updated: no UPDATE path
-exists, and if tamper-evidence matters, the storage is <span class="term" tabindex="0" data-def="Write once, read many: storage that cannot modify or delete what it holds.">WORM</span> or hash-chained. An audit log
+exists, and if tamper-evidence matters, the storage is <span class="term" tabindex="0" data-def="Write once, read many: storage that cannot modify or delete what it holds.">WORM</span> or <span class="term" tabindex="0" data-def="Each record carries a hash of the one before it, so editing or deleting an entry breaks the chain and the break is visible.">hash-chained</span>. An audit log
 that can be edited is a suggestion, not an audit.
 
 **The audit never sits on the business write path's critical section.** The commit carries
 the event (cheap); the pipeline carries the audit elsewhere. Reads of the audit are served
-from its own store, indexed by actor, time, and correlation ID, never by scanning
+from its own store, indexed by actor, time, and <span class="term" tabindex="0" data-def="An id carried by every step of one workflow, so the audit reads as one story instead of unrelated rows.">correlation ID</span>, never by scanning
 production tables.
 
 **Record intent, not just diffs.** Who acted, what action, the state before and after, when,

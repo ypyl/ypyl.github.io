@@ -80,7 +80,7 @@ costs to redraw it once it exists.
 
 ## What the answer should contain
 
-**Boundaries are drawn before topology is picked.** Identify the business capabilities first:
+**Boundaries are drawn before topology is picked.** Identify the <span class="term" tabindex="0" data-def="A thing the business does for someone: take an order, issue a refund. Not a layer and not a service. The same capabilities exist in all three topologies.">business capabilities</span> first:
 orders, billing, search. They exist in all three options. Topology only decides what enforces
 the seams between them.
 
@@ -90,11 +90,11 @@ the seams between them.
   coupling that no diagram shows.
 - *Modular monolith*: the boundary is enforced code. Modules expose internal APIs and import
   rules are checked in CI. One deployable, real seams.
-- *Microservices*: the boundary is a network call plus separate data ownership. The strongest
+- *Microservices*: the boundary is a network call plus <span class="term" tabindex="0" data-def="Each service owns its tables and nobody else reads them directly. The hardest boundary to enforce, and the reason extraction is the expensive part.">separate data ownership</span>. The strongest
   enforcement, at the highest standing price: latency on every hop, partial failure to
   handle, consistency to reconcile, contracts to version, tracing to read.
 
-**Default for a new system: modular monolith.** One deploy pipeline, and boundaries that are
+**Default for a new system: <span class="term" tabindex="0" data-def="One deployable, one process, and modules that cannot reach into each other: internal APIs plus import rules enforced in CI.">modular monolith</span>.** One deploy pipeline, and boundaries that are
 actually enforced. Every system that later needs microservices first needs exactly these module
 seams; extraction happens along them.
 
@@ -102,7 +102,7 @@ seams; extraction happens along them.
 an independent scaling profile, a team ownership boundary, a deploy-cadence conflict, a
 fault-isolation need. "We will be big someday" is not a trigger.
 
-**Extraction is one module at a time.** Strangler pattern: move one capability behind an
+**Extraction is one module at a time.** <span class="term" tabindex="0" data-def="Grow the new shape around the old one until nothing calls the old path. Each move is small enough to reverse, and the old code keeps serving until its last caller is gone.">Strangler pattern</span>: move one capability behind an
 interface, then behind a process. Small moves stay reversible.
 
 **Name the cost of a moved boundary.** In a modular monolith, moving a boundary is refactoring

@@ -68,24 +68,24 @@ design is the routing table between them.
 ## What the answer should contain
 
 **Make reads cheap where they are born before adding layers.** Indexes that match the
-query, <span class="term" tabindex="0" data-def="An index holding every column the query needs, so the database answers from the index and never opens the table.">covering indexes</span> that answer it, projections that select the page's shape instead of
+query, <span class="term" tabindex="0" data-def="An index holding every column the query needs, so the database answers from the index and never opens the table.">covering indexes</span> that answer it, <span class="term" tabindex="0" data-def="A stored query result: the table already reduced to the columns and rows the page needs, so the read selects instead of joining.">projections</span> that select the page's shape instead of
 the entity. The cheapest read is the one the database does not have to work for.
 
-**Route each read class to the cheapest layer inside its staleness tolerance.** The tolerance
+**Route each <span class="term" tabindex="0" data-def="A group of reads that share one freshness requirement. Classified by how old an answer may be, not by which table it comes from: two reads of the same row can sit in different classes.">read class</span> to the cheapest layer inside its <span class="term" tabindex="0" data-def="The maximum age of an answer at which the read is still correct enough. A product decision, not an engineering one: what breaks trust if it is minutes old.">staleness tolerance</span>.** The tolerance
 comes from the product: profile pages tolerate minutes, prices tolerate seconds,
-payment status tolerates nothing. The routing table is the design; the infrastructure is
+payment status tolerates nothing. The <span class="term" tabindex="0" data-def="The table mapping each read class to its layer, TTL and invalidation rule. Reviewed like an API contract: the infrastructure is generated from or checked against it.">routing table</span> is the design; the infrastructure is
 just the enforcement of it.
 
 **Caches serve the shared and the hot.** Shared answers (catalogs, configs, rendered
 fragments) and hot keys, with one request refreshing the key while the rest wait, and
-TTLs jittered so a fleet never expires together. Per-request data does not
+<span class="term" tabindex="0" data-def="Expiries spread by a random offset instead of a fixed TTL, so a fleet never drops the same keys at the same instant. Without it every instance sees the key vanish together and stampedes the origin.">TTLs jittered</span> so a fleet never expires together. Per-request data does not
 belong here no matter how read-heavy the system is.
 
-**Replicas serve everything that tolerates lag.** They cost nothing in invalidation logic:
+**Replicas serve everything that tolerates <span class="term" tabindex="0" data-def="How far a replica sits behind the primary. Measurable and routable: reads that tolerate it go to the replica, the rest stay on the primary.">lag</span>.** They cost nothing in invalidation logic:
 lag is automatic, measurable, and routed around. Most read-heavy systems under-use
 their replicas because their read path never split its classes.
 
-**Read models serve the queries whose shape is far from the write shape.** Search, feeds,
+**<span class="term" tabindex="0" data-def="A prebuilt copy of data shaped for one query, fed by events from the service that owns it. Read from the copy instead of joining at query time; rebuild is a replay.">Read models</span> serve the queries whose shape is far from the write shape.** Search, feeds,
 dashboards: prebuilt, <span class="term" tabindex="0" data-def="Data copied into the shape the query wants, accepting that a change now touches several places. Write cost paid for read speed.">denormalized</span> views fed by events from the service that owns the data. The
 invalidation cost is the pipeline itself: a rebuild is a replay, not a scramble. This is
 where the heaviest read paths end up, and it is the honest version of <span class="term" tabindex="0" data-def="Command query responsibility segregation: writes and reads use separate models, so each is shaped for its own job instead of compromising on one table.">CQRS</span> without the
@@ -106,7 +106,7 @@ serves a stale price is a liability with good statistics.
 
 ## Follow-ups to expect
 
-- *What about read-your-writes?* Route the user's next read to the layer that has their
+- *What about <span class="term" tabindex="0" data-def="A read that must see the caller's own committed write: the cache or replica it hits has to have passed the write's position, or the read goes to the primary.">read-your-writes</span>?* Route the user's next read to the layer that has their
   write: the primary, or a replica that has caught up past the write's position.
 - *Denormalization means update anomalies?* Yes: that is the price, paid in the projection
   pipeline instead of at read time. It is the right trade for read-heavy.
