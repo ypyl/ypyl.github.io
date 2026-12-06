@@ -1,0 +1,26 @@
+{%- comment -%}
+Inline reference marker, placed right after the claim it supports:
+
+  {% include ref.html n="1"
+     url="https://docs.github.com/en/copilot/concepts/customizations/custom-agents#built-in-agents"
+     text="You do not need to define a custom agent for every specialist task"
+     source="GitHub Docs, Built-in agents" %}
+
+It renders a superscript number with the same whisper tooltip as a jargon term: hover or
+focus shows the source and the sentence it will highlight, and clicking opens that page
+scrolled to `text`. Omit `text` to link the page without a text fragment.
+
+`text` must be a verbatim phrase from the rendered page, not from its Markdown source. A URL
+may carry its own anchor; the text directive is appended inside that fragment. Numbers match
+the reference line at the end of the post.
+{%- endcomment -%}
+{%- if include.text and include.text != "" -%}
+{%- assign ref_sep = "#:~:text=" -%}
+{%- if include.url contains "#" -%}{%- assign ref_sep = ":~:text=" -%}{%- endif -%}
+{%- capture ref_href -%}{{ include.url }}{{ ref_sep }}{{ include.text | cgi_escape | replace: "+", "%20" }}{%- endcapture -%}
+{%- capture ref_tip -%}{{ include.source }} · “{{ include.text | truncate: 90 }}”{%- endcapture -%}
+{%- else -%}
+{%- assign ref_href = include.url -%}
+{%- assign ref_tip = include.source -%}
+{%- endif -%}
+<a class="ref" href="{{ ref_href }}" data-ref="{{ ref_tip | escape }}" target="_blank" rel="noopener" aria-label="Reference {{ include.n }}: {{ ref_tip | escape }}">{{ include.n }}</a>

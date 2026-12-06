@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Post review notes",
+  "version": "1.0.0",
+  "description": "Select text on a post, leave a note about what is wrong, and copy every note as one prompt.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "review-notes@ypyl.github.io",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://ypyl.github.io/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ypyl.github.io/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

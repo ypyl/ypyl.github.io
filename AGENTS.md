@@ -37,6 +37,60 @@ Diagrams follow the **[Kami diagrams reference](https://github.com/tw93/Kami/blo
 
 Reference example in this repo: the SKILL.state execution cycle figure in `_posts/2026-08-28-skills-need-state-not-history.md`.
 
+## Tooltips and references
+
+Two mechanisms carry the background of a post, and both are opt-in on the sentence they serve. Explanations go in tooltips, facts go in reference markers, and a claim that can be checked leaves a trail to the sentence that proves it.
+
+### Explanations go in tooltips
+
+A term a reader may not know explains itself on hover, in place, once:
+
+```html
+<span class="term" tabindex="0" data-def="An agent that runs one delegated task in a separate context window and reports the result back.">subagent</span>
+```
+
+- Use it at first use of the term, and only where the term carries weight. Not every noun deserves one.
+- `data-def` adds what the sentence cannot carry: the mechanism, the number, the consequence. Never a dictionary gloss that restates the word.
+- `tabindex="0"` is required, or keyboard focus never reaches it. No double quotes and no em dashes inside `data-def`.
+- Put it on the prose mention, never on a backticked identifier (the span would strip the code font), inside a table cell (it fights the row), or in a heading.
+- If you are about to write a parenthetical gloss, use a tooltip instead. The CSS is section 18 of `assets/css/style.css`.
+
+### Facts go in reference markers
+
+Every sentence that asserts a checkable fact ends with a marker, not only with a link at the bottom:
+
+```liquid
+{% include ref.html n="2"
+   url="https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+   text="may result in more LLM interactions than if the work was handled by the main agent"
+   source="GitHub Docs, Delegating and parallelizing work" %}
+```
+
+The marker is a superscript number with the same whisper tooltip as a term (`.ref`, section 19). Hover or focus shows the source and the sentence it will highlight; clicking opens the page scrolled to `text`, highlighted by a text fragment (`#:~:text=`).
+
+- `text` must match the rendered page verbatim, not its Markdown source. Check it with a fetch before committing.
+- A URL may carry its own anchor; the include appends the directive inside that fragment.
+- Numbers match the reference line at the end of the post: `[1] [title](url) · [2] ...`.
+- Support: Chromium 80+, Firefox 131+, Safari 16.1+. Older engines open the page without the highlight, which is why the tooltip carries the sentence too.
+
+### Every claim carries its proof
+
+What ships must be checkable by the reader, in one of three forms:
+
+1. **A reference marker.** The fact came from a page you opened, and the marker points at the sentence that says it.
+2. **A measurement in the text.** A count, a size, a timing, a version you ran yourself. State the number and how it was obtained; the method is the proof.
+3. **A labelled judgement.** "The catch is", "that trade is", "my reading is". Inference is allowed and useful, but it never wears the clothes of a sourced fact.
+
+Anything else does not ship as fact. If a claim cannot be proved by a page or a measurement, delete it, soften it to opinion, or record it as unresolved in the draft notes. Never round an unverified number into a confident one.
+
+Some proofs live on a reader's disk rather than at a URL: a CLI's shipped files, a local config, a build log. Those cannot be linked, so the post gives the path or the command that reproduces the evidence, and the sentence says which version it was read from.
+
+### Verify before you push
+
+- Fetch every URL in an `include ref.html` and confirm `text` still appears on the page. A reworded sentence fails silently: the link opens, the highlight does not.
+- Confirm the numbered reference line matches the markers, in order, with no number used twice.
+- Keep the closing reference line for the sources the post leans on, even when individual sentences carry their own markers.
+
 ## Content Quality
 
 Content follows the **[Kami anti-patterns reference](https://github.com/tw93/Kami/blob/main/references/anti-patterns.md)**: one claim, one proof. Rewrite drafts that exhibit any of the following — they are the common AI-document failures, not style preferences.
@@ -46,6 +100,7 @@ Content follows the **[Kami anti-patterns reference](https://github.com/tw93/Kam
 - Match the source's precision: "around 10K" stays approximate; never add decimal precision without a citation; never invent comparison baselines ("3x faster than alternatives" needs a named benchmark); never mix comparison windows (YoY vs QoQ) without labeling each; text must always match any figure it accompanies.
 
 **Sources**
+- Every checkable claim carries a reference marker, and every term that needs one carries a tooltip: see [Tooltips and references](#tooltips-and-references). A claim with neither a marker nor a measurement is an opinion, and must read like one.
 - Verify version numbers and availability before citing ("uses the latest framework" → "uses Next.js 15, as of 2026-04"). Ranking/market claims need a cited source, or soften to "one of the established solutions". Hand-copied dynamic counts (GitHub stars, prices) are expiring facts — print a snapshot date next to them or omit.
 
 **Tone**
@@ -293,7 +348,7 @@ wslc ps -a                    # confirm nothing preview-related is still up
 
 ## Publishing
 
-**Validate the frontmatter and build the change with `wslc` first.** A Liquid or YAML error caught locally costs one command; caught after a push it costs a Pages run and a follow-up commit. Run `python scripts/check-frontmatter.py`, then the build check from the section above, against the working tree, read the output, and only then commit and push. Do not treat "not pushed yet" as a reason to skip the check, and do not describe a change as verified when only the live page was inspected after the fact. Grep the build output for `YAML Exception`: the command exits 0 even when a file failed to parse.
+**Validate the frontmatter and build the change with `wslc` first.** A Liquid or YAML error caught locally costs one command; caught after a push it costs a Pages run and a follow-up commit. Run `python scripts/check-frontmatter.py`, then the build check from the section above, against the working tree, read the output, and only then commit and push. Do not treat "not pushed yet" as a reason to skip the check, and do not describe a change as verified when only the live page was inspected after the fact. Grep the build output for `YAML Exception`: the command exits 0 even when a file failed to parse. Then check the references: fetch every URL used by `include ref.html` and confirm its `text` still appears on the page, because a reworded source breaks the highlight without breaking the link.
 
 Push to `master`. GitHub Pages rebuilds and the change is live in about a minute; confirm the URL returns 200 rather than trusting the push alone.
 

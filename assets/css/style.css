@@ -1250,3 +1250,51 @@ ul li::marker {
   z-index: 60;
   pointer-events: none;
 }
+
+/* ------------------------------------------------------------------
+   19. Fact references. A superscript marker sits after the claim it
+   proves: the source rides on the link as data-ref and shows in the
+   same whisper tooltip as .term, while the href carries a text
+   fragment so clicking lands on the exact sentence, highlighted.
+   Text fragments: Chromium 80+, Firefox 131+, Safari 16.1+.
+   ------------------------------------------------------------------ */
+.ref {
+  font-size: 11px;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 1px;
+  padding: 0 2px;
+  color: var(--brand);
+  border-bottom: 1px dashed var(--brand);
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+}
+.ref:hover,
+.ref:focus {
+  background: var(--tag-bg-light);
+  outline: none;
+}
+.ref:hover::after,
+.ref:focus::after {
+  content: attr(data-ref);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 40px));
+  background: var(--near-black);
+  color: var(--parchment);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  white-space: normal;
+  text-align: left;
+  z-index: 60;
+  pointer-events: none;
+}
