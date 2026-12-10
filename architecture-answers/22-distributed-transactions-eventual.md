@@ -81,7 +81,7 @@ every failure.
 
 **Eventual consistency is not "no consistency".** It is a policy: the service that owns the
 fact commits alone, consumers <span class="term" tabindex="0" data-def="Copies catch up to the owner's latest facts by applying its events; the disagreement window shrinks as the lag drains.">converge</span>, and the window of inconsistency is measured, bounded, and cleaned up by
-compensation where money is involved. The cost is designing cleanup instead of preventing the
+<span class="term" tabindex="0" data-def="An undo step written as new work, because the original commit cannot be rolled back: refund the charge, post the reversing entry, release the reservation. Nothing rolls back; a second, opposite write makes it right.">compensation</span> where money is involved. The cost is designing cleanup instead of preventing the
 window: compensations, tokens that make a user's next read see their own write, and a stated
 staleness tolerance per class.
 

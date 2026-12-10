@@ -9,7 +9,7 @@ permalink: /architecture-answers/21-relational-vs-document/
 Back to [24 Architecture Questions]({% post_url 2026-11-26-architecture-questions-index %}).
 
 The question is not a feature-list comparison. The axis it turns on: **which access
-patterns and invariants you already know, and which queries are still unknown**. A
+patterns and <span class="term" tabindex="0" data-def="A rule that has to hold after every commit, including under concurrent writes and partial failure: a seat is booked once, stock never goes negative. Kept only in application code, it drifts, because every writer has to remember it.">invariants</span> you already know, and which queries are still unknown**. A
 database is a bet on what you know at design time: relational bets you know the invariants
 and want them enforced; document bets you know the access unit and that the shape will
 drift.

@@ -68,9 +68,9 @@ time-window hotspot means the current bucket takes all the writes. Monitor per-p
 load and alert on <span class="term" tabindex="0" data-def="The busiest partition's load measured against the average. The average is the number that keeps looking healthy while one partition burns.">skew (max/mean)</span>, because the average is exactly the number that looks
 fine while one partition burns.
 
-**Hot key: scatter and merge.** Split the hot key into N subkeys (<span class="term" tabindex="0" data-def="Appending a random number to a key so its writes land on N different partitions instead of one. Reads must then gather all N back.">salted</span>), read all N in
+**Hot key: <span class="term" tabindex="0" data-def="Every lookup has to hit all N subkeys in parallel and merge the answers, so the read is no faster than its slowest shard and one lagging shard delays every caller.">scatter and merge</span>.** Split the hot key into N subkeys (<span class="term" tabindex="0" data-def="Appending a random number to a key so its writes land on N different partitions instead of one. Reads must then gather all N back.">salted</span>), read all N in
 parallel and merge, and the load spreads across partitions. Cheaper for read-hot keys:
-cache the celebrity, or add read-only replicas of that item. The scatter trick is
+cache the <span class="term" tabindex="0" data-def="The one record every request touches: a famous account's profile, a single product page. The hot key made concrete, named after the account whose popularity lands all of its reads on one partition.">celebrity</span>, or add read-only replicas of that item. The scatter trick is
 for write-hot keys, where no cache saves you.
 
 **Hot tenant: isolate by tier.** One large customer should not share partitions with the
@@ -78,8 +78,8 @@ long tail: move them to dedicated shards, give noisy neighbors quotas, and let t
 be explicit so the next large customer is a routing change, not an incident. The customer
 usually pays for their tier; make the isolation a feature.
 
-**Hot window: accept, provision, or salt.** In time-partitioned data the newest bucket is
-always the hottest; that is normal and needs headroom, plus hot/cold tiering so old
+**Hot window: <span class="term" tabindex="0" data-def="Three answers to the always-hot newest bucket: accept it as normal, buy headroom for it, or salt it into N sub-buckets. Cost and complexity rise left to right, and only the third changes the key.">accept, provision, or salt</span>.** In time-partitioned data the newest bucket is
+always the hottest; that is normal and needs headroom, plus <span class="term" tabindex="0" data-def="Old partitions move to cheaper, slower storage on a retention schedule. Queries still reach them, just slower and for less money, while the newest partitions stay on fast disks.">hot/cold tiering</span> so old
 partitions stop costing. A pathological spike (a flash event landing in one minute) is
 salted like a hot key: write to N sub-buckets of the current window and merge on read.
 
@@ -100,7 +100,7 @@ patterns.
 
 ## Follow-ups to expect
 
-- *Doesn't salting break lookups by key?* Reads must scatter-and-gather for that key. Salt
+- *Doesn't salting break lookups by key?* Reads must <span class="term" tabindex="0" data-def="One lookup becomes N: the caller asks every salted subkey at once and merges the answers itself, because no single partition holds the whole value any more.">scatter-and-gather</span> for that key. Salt
   only the keys that need it, not the whole space.
 - *Consistent <span class="term" tabindex="0" data-def="A hashing scheme where adding or removing a node moves only the keys that belong to that node, instead of reshuffling every key across the ring.">hashing</span> fixes this?* It fixes rebalance cost, not skew: a celebrity key
   still lands on exactly one node no matter how you hash.

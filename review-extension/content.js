@@ -42,7 +42,7 @@
     '.rn-input{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;font:inherit;font-size:13px;padding:8px;border:1px solid #c9c8c1;border-radius:6px;background:#faf9f5;color:#141413}',
     '.rn-input:focus{outline:1px solid #1B365D;border-color:#1B365D}',
     '.rn-row{display:flex;align-items:center;gap:8px;margin-top:8px}',
-    '.rn-hint{margin-left:auto;font-size:11px;color:#6b6a64}',
+    '.rn-hint{margin:6px 0 0;font-size:11px;color:#6b6a64}',
 
     '.rn-list{overflow:auto;padding:4px 0;flex:1 1 auto}',
     '.rn-empty{padding:18px 12px;font-size:13px;color:#6b6a64;line-height:1.5}',
@@ -90,8 +90,8 @@
     '    <div class="rn-row">',
     '      <button class="rn-save primary" type="button">Save note</button>',
     '      <button class="rn-cancel ghost" type="button">Cancel</button>',
-    '      <span class="rn-hint">Ctrl+Enter</span>',
     '    </div>',
+    '    <p class="rn-hint">Enter saves, Shift+Enter adds a line</p>',
     '  </div>',
     '  <div class="rn-list"></div>',
     '  <div class="rn-foot">',
@@ -407,9 +407,11 @@
   });
 
   input.addEventListener('keydown', function (event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       panel.querySelector('.rn-save').click();
+      return;
     }
     if (event.key === 'Escape') hideComposer();
   });
@@ -418,12 +420,11 @@
 
   panel.querySelector('.rn-clear').addEventListener('click', function () {
     if (!comments.length) return;
-    var ok = window.confirm('Delete all ' + comments.length + ' review notes?');
-    if (!ok) return;
+    var removed = comments.length;
     comments = [];
     persist();
     render();
-    say('Cleared');
+    say('Cleared ' + removed);
   });
 
   document.addEventListener('mouseup', onMouseUp, true);

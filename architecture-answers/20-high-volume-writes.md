@@ -95,7 +95,7 @@ someone demands it, make them name the decision that breaks without it.
 partition by time or key so no single structure takes all writes; index minimally, because
 every index is a write tax. The schema is a write-path decision, not just a read-path one.
 
-**Bound the intake.** Bounded queues, reject early, and never use the disk as an unbounded
+**<span class="term" tabindex="0" data-def="Cap what the front door accepts to what the drain rate can clear, then reject the call the moment the queue is full. The bound turns overload into a visible error, while an unbounded buffer turns it into hidden latency and then loss.">Bound the intake</span>.** Bounded queues, reject early, and never use the disk as an unbounded
 buffer: "disk full, and the queue kept accepting" is the worst failure mode to discover
 during the load event that caused it. Backpressure, rejecting work early instead of
 queueing it without a bound, is part of the write design.

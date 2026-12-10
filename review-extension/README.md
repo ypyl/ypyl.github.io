@@ -10,16 +10,16 @@ Works on `https://ypyl.github.io` and on the local Jekyll preview (`http://local
 2. Click **Load Temporary Add-on…**
 3. Pick `review-extension/manifest.json`.
 
-Temporary add-ons disappear when Firefox restarts; load it again after a restart. Notes survive restarts because they live in `browser.storage.local` under the key `reviewComments`, tied to the add-on id `review-notes@ypyl.github.io`.
+Temporary add-ons disappear when Firefox restarts; load it again after a restart. They also keep running the old code after an edit: reload it in `about:debugging` to pick up a change. Notes survive both, because they live in `browser.storage.local` under the key `reviewComments`, tied to the add-on id `review-notes@ypyl.github.io`.
 
 ## Use
 
 1. Select a sentence or paragraph on the page. A small **+ Note** button appears above the selection.
-2. Click it, type what is wrong, and press **Save note** (or Ctrl+Enter).
+2. Click it, type what is wrong, and press **Save note** (or Enter). Shift+Enter adds a line inside the note.
 3. The panel in the bottom right lists every note, grouped by page, with *This page* first. **Hide** collapses it to a pill showing the count.
 4. **Copy prompt** puts the whole set on the clipboard as Markdown, ready to paste into the agent session.
 
-Each note stores the selected quote, your comment, the nearest heading it sat under, the page path and full URL, and a timestamp. The checkbox marks a note handled: handled notes stay in the list but are left out of the prompt. The **×** deletes one; **Clear** deletes all after a confirmation.
+Each note stores the selected quote, your comment, the nearest heading it sat under, the page path and full URL, and a timestamp. The checkbox marks a note handled: handled notes stay in the list but are left out of the prompt. The **×** deletes one; **Clear** deletes all at once, with no confirmation, and the toast reports how many went.
 
 ## Prompt shape
 
