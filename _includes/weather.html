@@ -1,0 +1,42 @@
+{%- comment -%}
+  Header weather widget. Rendered hidden and only revealed when assets/js/weather.js
+  gets a live response from wttr.in, so a failed request shows no weather at all
+  rather than stale numbers.
+
+  Location comes from wttr.in's IP lookup by default. The "Use precise location"
+  button asks the browser for coordinates and re-queries with rounded values; they
+  stay in memory for the life of the page and are never stored.
+{%- endcomment -%}
+<div class="weather"
+     data-weather
+     data-refresh="{{ site.weather.refresh_seconds | default: 600 }}"
+     hidden>
+  <button type="button"
+          class="weather-btn"
+          data-weather-toggle
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="weather-popover">
+    <span class="weather-icon" data-weather-icon aria-hidden="true"></span>
+    <span class="weather-temp" data-weather-temp></span>
+  </button>
+  <div class="weather-popover"
+       id="weather-popover"
+       data-weather-popover
+       role="dialog"
+       aria-label="Weather forecast"
+       hidden>
+    <div class="weather-head">
+      <div>
+        <div class="weather-place" data-weather-place></div>
+        <div class="weather-now" data-weather-now></div>
+      </div>
+      <button type="button" class="weather-locate" data-weather-locate>Use precise location</button>
+    </div>
+    <p class="weather-status" data-weather-status role="status" aria-live="polite"></p>
+    <ul class="weather-days" data-weather-days aria-label="3-day forecast"></ul>
+    <p class="weather-note">
+      Weather from <a href="https://wttr.in/" rel="noopener">wttr.in</a>. Approximate location uses your IP.
+    </p>
+  </div>
+</div>

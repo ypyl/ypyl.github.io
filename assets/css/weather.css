@@ -1,0 +1,242 @@
+/* --------------------------------------------------------------------------
+   Header weather widget (_includes/weather.html).
+   Kami tokens only: ivory surface, one ink-blue accent, warm grays, whisper
+   shadow or ring. Icons are single-colour line drawings in currentColor, never
+   emoji, so they follow the page theme without a second palette.
+   -------------------------------------------------------------------------- */
+
+.weather {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: normal;
+  margin-left: var(--space-md);
+  text-align: left;
+}
+
+.weather[hidden],
+.weather-popover[hidden] {
+  display: none;
+}
+
+.weather-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 0.65rem;
+  margin: 0;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.weather-btn:hover,
+.weather-btn[aria-expanded="true"] {
+  color: var(--brand);
+  border-color: var(--brand);
+  background-color: var(--surface);
+}
+
+.weather-btn:focus-visible,
+.weather-locate:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.weather-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.weather-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.weather-temp {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: 19rem;
+  max-width: calc(100vw - var(--space-xl));
+  padding: 0.85rem 0.95rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: var(--whisper);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.weather-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.weather-place {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.weather-now {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.weather-locate {
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--link);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.weather-locate:hover:not(:disabled) {
+  border-color: var(--brand);
+}
+
+.weather-locate:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.weather-status {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.weather-status:empty {
+  display: none;
+}
+
+.weather-days {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.weather-day {
+  display: grid;
+  grid-template-columns: 2.6rem 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.weather-day:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.weather-day-name {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.weather-day .weather-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-tertiary);
+}
+
+.weather-day-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.weather-day-temp {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.weather-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.weather-note a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.weather-note a:hover {
+  border-bottom-color: var(--link);
+}
+
+@media screen and (max-width: 600px) {
+  .weather {
+    display: block;
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .weather-btn {
+    width: 100%;
+    height: 32px;
+    padding: 0;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .weather-popover {
+    position: fixed;
+    top: 60px;
+    left: var(--space-md);
+    right: var(--space-md);
+    width: auto;
+    max-width: none;
+    z-index: 100;
+  }
+}
+
+@media print {
+  .weather {
+    display: none;
+  }
+}

@@ -49,6 +49,13 @@ quotes:
   provider_url: "https://finnhub.io/"
   delay_note: "Prices are indicative, refreshed every five minutes while the page is open, and hidden when they cannot be fetched. Not a trading feed and not investment advice."
 
+# Header weather widget (_includes/weather.html, assets/js/weather.js). wttr.in
+# resolves the reader's approximate location from their IP; the "Use precise
+# location" button sends rounded browser coordinates only after the reader asks.
+weather:
+  enabled: true
+  refresh_seconds: 600
+
 github_username: ypyl
 linkedin_username: yauhenpyl
 exclude:
