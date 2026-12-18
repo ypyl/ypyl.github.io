@@ -1,7 +1,7 @@
 title: Work Notes
 description: "Technical notes and work-related content"
 baseurl: ""
-url: "https://ypyl.github.io/"
+url: "https://ypyl.github.io"
 theme: minima
 
 # Header nav links (paths to pages in the repo root)
@@ -62,6 +62,8 @@ exclude:
   - openspec/
   - AGENTS.md
   - README.md
+  - .agents/
+  - .opencode/
   - _site/
   - .jekyll-cache/
   - .git/
