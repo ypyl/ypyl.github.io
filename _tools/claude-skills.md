@@ -3,5 +3,5 @@ name: Claude Skills
 link: https://github.com/Jeffallan/claude-skills
 category: AI Agent Framework
 tags: [2026-03-16, ai-agents, open-source, github-repo]
-description: Collection of 66 specialized skills to transform Claude Code into an expert pair programmer for full-stack developers.
+description: Collection of 71 specialized skills to transform Claude Code into an expert pair programmer for full-stack developers.
 ---
