@@ -61,6 +61,20 @@
   font-size: 1.125rem;
 }
 
+.resource-category {
+  margin-bottom: var(--space-2xl);
+}
+
+.resource-category h2 {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-color);
+}
+
 .resource-list {
   list-style: none;
   margin-left: 0;   /* override minima's ul margin, let the grid fill the column */
@@ -162,8 +176,16 @@
   opacity: 1;
 }
 
-.resource-completed {
-  margin: var(--space-sm) 0 var(--space-md) 0;
+.resource p.resource-meta {
+  margin: 0 0 var(--space-md) 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.resource-meta .resource-completed {
+  margin-left: var(--space-sm);
   color: var(--text-muted);
   font-size: 0.8125rem;
 }

@@ -18,13 +18,20 @@ layout: default
   {% assign resources_sorted = site.learning | sort: "date" | reverse %}
   {% assign active_resources = resources_sorted | where_exp: "resource", "resource.completed == nil" %}
   {% assign archived_resources = resources_sorted | where_exp: "resource", "resource.completed" | sort: "completed" | reverse %}
+  {% assign active_by_category = active_resources | group_by: "category" | sort: "name" %}
 
   <div id="resources-list">
-    <ul class="resource-list">
-      {% for resource in active_resources %}
-        {% include learning-item.html resource=resource %}
-      {% endfor %}
-    </ul>
+    {% for group in active_by_category %}
+      <section class="resource-category" data-category="{{ group.name }}">
+        <h2>{{ group.name }}</h2>
+
+        <ul class="resource-list">
+          {% for resource in group.items %}
+            {% include learning-item.html resource=resource %}
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
   </div>
 
   <div id="resources-no-results" class="resources-no-results" style="display: none;">
@@ -55,34 +62,53 @@ layout: default
 
       function filterResources() {
         var query = input.value.trim().toLowerCase();
-        var resources = document.querySelectorAll('.resources-page .resource');
         var anyVisible = false;
 
-        resources.forEach(function(resource) {
-          var name = resource.getAttribute('data-resource-name') || '';
-          var desc = resource.getAttribute('data-resource-desc') || '';
-          var tags = resource.getAttribute('data-resource-tags') || '';
-          var match = name.indexOf(query) !== -1 ||
-                      desc.indexOf(query) !== -1 ||
-                      tags.indexOf(query) !== -1;
+        listContainer.querySelectorAll('.resource-category').forEach(function(category) {
+          var categoryHasVisible = false;
 
-          if (match || query === '') {
-            resource.style.display = '';
-            anyVisible = true;
-          } else {
-            resource.style.display = 'none';
-          }
+          category.querySelectorAll('.resource').forEach(function(resource) {
+            var name = resource.getAttribute('data-resource-name') || '';
+            var desc = resource.getAttribute('data-resource-desc') || '';
+            var tags = resource.getAttribute('data-resource-tags') || '';
+            var match = name.indexOf(query) !== -1 ||
+                        desc.indexOf(query) !== -1 ||
+                        tags.indexOf(query) !== -1;
+
+            if (match || query === '') {
+              resource.style.display = '';
+              categoryHasVisible = true;
+              anyVisible = true;
+            } else {
+              resource.style.display = 'none';
+            }
+          });
+
+          category.style.display = categoryHasVisible ? '' : 'none';
         });
-
-        noResults.style.display = anyVisible ? 'none' : 'block';
 
         if (archive) {
           var archiveVisible = false;
           archive.querySelectorAll('.resource').forEach(function(resource) {
-            if (resource.style.display !== 'none') archiveVisible = true;
+            var name = resource.getAttribute('data-resource-name') || '';
+            var desc = resource.getAttribute('data-resource-desc') || '';
+            var tags = resource.getAttribute('data-resource-tags') || '';
+            var match = name.indexOf(query) !== -1 ||
+                        desc.indexOf(query) !== -1 ||
+                        tags.indexOf(query) !== -1;
+
+            if (match || query === '') {
+              resource.style.display = '';
+              archiveVisible = true;
+              anyVisible = true;
+            } else {
+              resource.style.display = 'none';
+            }
           });
           archive.style.display = archiveVisible ? '' : 'none';
         }
+
+        noResults.style.display = anyVisible ? 'none' : 'block';
 
         if (clearBtn) {
           clearBtn.style.display = query === '' ? 'none' : 'inline-block';

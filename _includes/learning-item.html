@@ -8,9 +8,13 @@
 
   <p>{{ include.resource.description }}</p>
 
-  {% if include.resource.completed %}
-    <p class="resource-completed">Finished {{ include.resource.completed | date: "%b %Y" }}</p>
-  {% endif %}
+  {%- assign added = include.resource.date | default: include.resource.tags.first -%}
+  <p class="resource-meta">
+    Added {{ added | date: "%b %Y" }}
+    {%- if include.resource.completed %}
+      <span class="resource-completed">{% if include.resource.skipped %}Skipped{% else %}Finished{% endif %} {{ include.resource.completed | date: "%b %Y" }}</span>
+    {%- endif %}
+  </p>
 
   {% if include.resource.references %}
     {%- assign refs = include.resource.references -%}
