@@ -158,6 +158,7 @@ category: Category      # required: Book, Course, Curated List, Guide, Research 
 tags: [YYYY-MM-DD, tag1, tag2]   # first tag is the date the record was added
 description: One-line description.
 completed: YYYY-MM-DD   # optional: set when finished, moves the card to the Archive section
+skipped: true           # optional: with completed, labels an archived card "Skipped" instead of "Finished"
 ---
 ```
 
